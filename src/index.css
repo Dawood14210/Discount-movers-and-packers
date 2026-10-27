@@ -8,6 +8,8 @@
 @theme {
   --font-sans: 'Inter', 'Cairo', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Poppins', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  /* Always-Arabic display face (used for the Arabic hero line in both locales). */
+  --font-arabic: 'Cairo', ui-sans-serif, system-ui, sans-serif;
 
   --color-navy: #0b1630;
   --color-navy-700: #101d3d;
@@ -80,6 +82,21 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  /* Scroll-reveal: hidden until <Reveal> adds `is-visible` via IntersectionObserver. */
+  .reveal {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
   /* Small uppercase eyebrow label used above section headings. */
   .eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-gold;
@@ -97,5 +114,10 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
   }
 }

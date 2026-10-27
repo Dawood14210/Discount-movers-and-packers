@@ -4,9 +4,8 @@ Marketing site for **Discount Movers & Packers**, a moving and packing company i
 Built with **React 19 + Vite + Tailwind CSS v4**, mobile-first, and fully bilingual
 (English / Arabic with RTL).
 
-> **Status:** foundation only. Routing, shared layout (sticky header + footer), the
-> floating WhatsApp button and the language system are in place. Page content is
-> added in the next step — every route currently renders a styled placeholder.
+> **Status:** foundation + **Home page** are complete. All other routes still render
+> a styled placeholder shell that the real content will drop into.
 
 ---
 
@@ -40,6 +39,14 @@ src/
     translations.js      # EN + AR dictionaries (dot-notation keys)
     LanguageContext.jsx   # language state, <html lang|dir> sync, t()
   components/
+    home/
+      Hero.jsx           # navy hero, gold diagonals, big phone, Call / Get quote
+      ServicesStrip.jsx  # 4 service cards
+      WhyChooseUs.jsx    # 4 reasons
+      HowItWorks.jsx     # 4 numbered steps
+      AreasSection.jsx   # 7 areas + "All UAE" card
+      Reviews.jsx        # 3 placeholder reviews
+      FinalCta.jsx       # phone-first closing banner
     layout/
       Layout.jsx         # header + <Outlet /> + footer + floating WhatsApp
       Header.jsx         # utility strip + sticky bar + menu toggle
@@ -53,7 +60,10 @@ src/
       CallButton.jsx      # red "Call Now" (tel:)
       WhatsAppButton.jsx  # green / outline / ghost variants
       PagePlaceholder.jsx # temporary page shell used by every route
+      Reveal.jsx         # subtle scroll-in animation wrapper
+      SectionHeading.jsx # eyebrow + title + subtitle (+ optional action link)
       Icons.jsx          # inline SVG icon set
+      ServiceIcons.jsx   # service / value icons
   pages/
     Home.jsx  Services.jsx  ServiceDetail.jsx
     Areas.jsx AreaDetail.jsx About.jsx Contact.jsx NotFound.jsx
@@ -75,6 +85,38 @@ src/
 | `*`                   | 404                                     |
 
 Unknown service/area slugs fall back to the 404 page.
+
+---
+
+## Home page
+
+Sections, in order (`src/pages/Home.jsx`):
+
+1. **Hero** — navy with gold diagonal shapes, headline “Discount Movers & Packers”, the
+   Arabic line “تخفيض لنقل الاثاث”, the phone number in large white type, and
+   **Call Now** + **Get Free Quote** buttons.
+2. **Services strip** — Packing, Shifting, Handyman, Furniture Moving; icon + one-line
+   description each, linking to the service pages.
+3. **Why choose us** — trained crew, careful handling, on-time service, fair prices.
+4. **How it works** — call/message → free quote → pack and move → setup.
+5. **Areas we serve** — map-style grid of the seven areas plus an “All UAE” card.
+6. **Customer reviews** — three samples, each badged “Sample review”, with a note that
+   they are placeholders.
+7. **Final CTA** — phone number plus Call / WhatsApp / quote buttons.
+
+### Scroll animations
+
+`<Reveal>` (`src/components/ui/Reveal.jsx`) adds `is-visible` when an element enters the
+viewport, which animates opacity + a 14px lift over **500ms** with a small stagger
+(`delay={index * 70}`). It is intentionally quick and understated:
+
+- fires once, then disconnects the observer;
+- respects `prefers-reduced-motion` (content is shown immediately, CSS also forces the
+  visible state);
+- starts slightly before the element is fully on screen (`rootMargin: -8%`).
+
+All copy for these sections lives under the `home` group in `translations.js`, and the
+Arabic line uses the dedicated `--font-arabic` (Cairo) token.
 
 ---
 
