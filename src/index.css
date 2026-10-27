@@ -67,8 +67,15 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* sticky header height + breathing room for anchor jumps */
-    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    /* Clear the sticky header (64px mobile / 108px desktop) on anchor jumps. */
+    scroll-padding-top: calc(var(--spacing-header) + 0.75rem);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      /* utility bar (36px) + main bar (72px) + breathing room */
+      scroll-padding-top: 7rem;
+    }
   }
 
   body {
