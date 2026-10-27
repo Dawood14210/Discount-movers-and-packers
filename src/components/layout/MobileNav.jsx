@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { PHONE_DISPLAY, PHONE_HREF } from '../../config/site'
 import { useLanguage } from '../../i18n/LanguageContext'
 import CallButton from '../ui/CallButton'
 import LanguageToggle from '../ui/LanguageToggle'
 import Logo from '../ui/Logo'
 import WhatsAppButton from '../ui/WhatsAppButton'
-import { CloseIcon } from '../ui/Icons'
+import { ArrowRightIcon, CloseIcon } from '../ui/Icons'
 
 /**
  * Mobile slide-in navigation.
@@ -113,6 +113,14 @@ export default function MobileNav({ open, onClose, items }) {
 
           <div className="mt-5 grid gap-2.5">
             <CallButton size="md" className="w-full" />
+            <Link
+              to="/quote"
+              onClick={onClose}
+              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-gold font-heading text-sm font-semibold text-navy transition hover:bg-gold-400"
+            >
+              {t('nav.quote')}
+              <ArrowRightIcon className="size-4 rtl:rotate-180" />
+            </Link>
             <WhatsAppButton variant="outline" size="md" className="w-full" />
           </div>
 

@@ -74,7 +74,7 @@ export default function CtaBanner({
             <WhatsAppButton variant="ghost" size="lg" />
             {showQuoteLink && (
               <Link
-                to="/contact"
+                to="/quote"
                 className="inline-flex h-13 items-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10"
               >
                 {t('common.getQuote')}

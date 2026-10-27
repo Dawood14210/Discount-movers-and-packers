@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { PHONE_DISPLAY, PHONE_TEL } from '../../config/site'
 import { NAV_ITEMS } from '../../config/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
@@ -87,6 +87,13 @@ export default function Header() {
             <div className="flex items-center gap-2 sm:gap-2.5">
               <LanguageToggle compact className="sm:hidden" />
               <LanguageToggle className="hidden sm:inline-flex" />
+
+              <Link
+                to="/quote"
+                className="hidden h-9 items-center rounded-full border border-navy/15 px-4 font-heading text-[13px] font-semibold text-navy transition hover:border-gold hover:text-navy lg:inline-flex"
+              >
+                {t('nav.quote')}
+              </Link>
               <CallButton size="sm" className="hidden sm:inline-flex" />
               <CallButton size="sm" iconOnly className="sm:hidden" />
 

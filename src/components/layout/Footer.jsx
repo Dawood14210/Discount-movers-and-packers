@@ -56,6 +56,7 @@ export default function Footer() {
               <FooterLink to="/areas">{t('nav.areas')}</FooterLink>
               <FooterLink to="/gallery">{t('nav.gallery')}</FooterLink>
               <FooterLink to="/about">{t('nav.about')}</FooterLink>
+              <FooterLink to="/quote">{t('nav.quote')}</FooterLink>
               <FooterLink to="/contact">{t('nav.contact')}</FooterLink>
             </div>
           </nav>
