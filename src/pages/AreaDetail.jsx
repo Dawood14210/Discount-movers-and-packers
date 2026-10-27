@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { AREAS } from '../config/site'
 import { useLanguage } from '../i18n/LanguageContext'
+import usePageMeta from '../hooks/usePageMeta'
 import PagePlaceholder from '../components/ui/PagePlaceholder'
 import NotFound from './NotFound'
 
@@ -9,6 +10,7 @@ export default function AreaDetail() {
   const { slug } = useParams()
   const { t } = useLanguage()
   const area = AREAS.find((item) => item.slug === slug)
+  usePageMeta(area ? `area:${area.slug}` : 'notFound')
 
   if (!area) return <NotFound />
 

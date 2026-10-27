@@ -6,6 +6,21 @@ export const RTL_LANGS = ['ar']
 
 const LanguageContext = createContext(null)
 
+const ARABIC_FONT_ID = 'dmp-arabic-font'
+
+/**
+ * Cairo (the Arabic display face) is only worth downloading for Arabic readers,
+ * so the stylesheet is injected on first use instead of blocking every visitor.
+ */
+function ensureArabicFont() {
+  if (typeof document === 'undefined' || document.getElementById(ARABIC_FONT_ID)) return
+  const link = document.createElement('link')
+  link.id = ARABIC_FONT_ID
+  link.rel = 'stylesheet'
+  link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap'
+  document.head.appendChild(link)
+}
+
 /** Resolve a dotted path like `nav.services` inside a dictionary. */
 function lookup(dictionary, path) {
   return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), dictionary)
@@ -30,6 +45,7 @@ export function LanguageProvider({ children, defaultLang }) {
 
   // Keep <html> in sync so native RTL layout, fonts and a11y all follow along.
   useEffect(() => {
+    if (lang === 'ar') ensureArabicFont()
     const root = document.documentElement
     root.lang = lang
     root.dir = dir

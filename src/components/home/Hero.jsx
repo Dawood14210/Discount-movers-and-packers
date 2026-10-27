@@ -78,11 +78,11 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={230}>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <CallButton size="lg" />
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <CallButton size="lg" className="w-full sm:w-auto" />
               <Link
                 to="/quote"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-gold px-7 font-heading text-[15px] font-semibold text-navy transition duration-200 hover:-translate-y-0.5 hover:bg-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 font-heading text-[15px] font-semibold text-navy transition duration-200 hover:-translate-y-0.5 hover:bg-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
               >
                 {t('home.hero.quoteLabel')}
                 <ArrowRightIcon className="size-4 rtl:rotate-180" />

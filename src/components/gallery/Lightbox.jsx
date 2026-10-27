@@ -82,6 +82,10 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
           <img
             src={item.src}
             alt={item.alt}
+            width="800"
+            height="600"
+            decoding="async"
+            data-eager="lightbox: shown only after the user opens it"
             className="max-h-[68vh] w-auto max-w-full rounded-xl border border-white/10 object-contain shadow-2xl"
           />
           <figcaption className="mt-3 max-w-xl text-center text-sm text-white/75">

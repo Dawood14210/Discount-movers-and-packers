@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { SERVICES } from '../config/site'
 import { useLanguage } from '../i18n/LanguageContext'
+import usePageMeta from '../hooks/usePageMeta'
 import PagePlaceholder from '../components/ui/PagePlaceholder'
 import NotFound from './NotFound'
 
@@ -9,6 +10,7 @@ export default function ServiceDetail() {
   const { slug } = useParams()
   const { t } = useLanguage()
   const service = SERVICES.find((item) => item.slug === slug)
+  usePageMeta(service ? `service:${service.slug}` : 'notFound')
 
   if (!service) return <NotFound />
 

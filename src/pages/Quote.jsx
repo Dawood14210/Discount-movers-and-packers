@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import PageHero from '../components/layout/PageHero'
 import CtaBanner from '../components/sections/CtaBanner'
 import QuoteForm from '../components/quote/QuoteForm'
@@ -9,7 +9,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../config/site'
 
 export default function Quote() {
   const { t } = useLanguage()
-  usePageTitle(t('quotePage.title'))
+  usePageMeta('quote')
 
   const points = [
     t('quotePage.formNote'),

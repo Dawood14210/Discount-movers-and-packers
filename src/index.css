@@ -50,6 +50,8 @@
   body {
     @apply bg-white font-sans text-navy/80 antialiased;
     text-rendering: optimizeLegibility;
+    /* Long emails / phone numbers must never force a horizontal scrollbar. */
+    overflow-wrap: break-word;
   }
 
   h1,

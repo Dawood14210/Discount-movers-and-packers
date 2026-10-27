@@ -1,6 +1,6 @@
 import { PHONE_DISPLAY, PHONE_HREF, SERVICES } from '../config/site'
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -22,7 +22,7 @@ const iconByService = {
 
 export default function Services() {
   const { t } = useLanguage()
-  usePageTitle(t('servicesPage.title'))
+  usePageMeta('services')
 
   return (
     <>

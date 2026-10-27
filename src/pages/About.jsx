@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -10,7 +10,7 @@ const crewIcons = [CrewIcon, HandlingIcon, OnTimeIcon, PriceIcon]
 
 export default function About() {
   const { t } = useLanguage()
-  usePageTitle(t('aboutPage.title'))
+  usePageMeta('about')
 
   const crew = t('aboutPage.crew')
   const values = t('aboutPage.values')

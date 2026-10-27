@@ -4,8 +4,9 @@ Marketing site for **Discount Movers & Packers**, a moving and packing company i
 Built with **React 19 + Vite + Tailwind CSS v4**, mobile-first, and fully bilingual
 (English / Arabic with RTL).
 
-> **Status:** Home, Services, About, Areas, Gallery and Contact are built. Only the
-> per-service and per-area detail pages still show a placeholder shell.
+> **Status:** feature-complete. All pages, the quote form, bilingual copy, SEO metadata,
+> structured data, sitemap and tests are in place. The only remaining work is swapping
+> placeholders for real content — see **Before launch** at the end.
 
 ---
 
@@ -13,9 +14,18 @@ Built with **React 19 + Vite + Tailwind CSS v4**, mobile-first, and fully biling
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run preview  # preview the production build
+npm run dev            # http://localhost:5173
+npm run build          # sitemap + production build in dist/
+npm run preview        # preview the production build
+
+npm run test           # quote logic (phone, validation, WhatsApp message)
+npm run test:dom       # every link, the language toggle and the quote form (jsdom)
+npm run test:seo       # head tags, JSON-LD, sitemap, robots, favicons
+npm run audit:mobile   # 360px layout rules (fixed widths, grids, images)
+npm run test:all       # all of the above
+
+npm run images         # regenerate og-image.png + PNG favicons (sharp)
+npm run sitemap        # regenerate sitemap.xml + robots.txt
 ```
 
 Node 20+ recommended (built with Node 22).
@@ -37,7 +47,13 @@ src/
     navigation.js        # primary nav items (shared by header + drawer)
     gallery.js           # gallery photo list (swap the src values)
   hooks/
-    usePageTitle.js      # keeps document.title in sync with page + language
+    usePageMeta.js       # per-page title, description, keywords, canonical, OG/Twitter
+  lib/
+    quote.js             # quote validation, UAE phone parsing, WhatsApp message builder
+    seo.js               # page metadata table (EN/AR) + SITE_URL
+  components/
+    quote/
+      QuoteForm.jsx      # reusable validated quote form
   i18n/
     translations.js      # EN + AR dictionaries (dot-notation keys)
     LanguageContext.jsx   # language state, <html lang|dir> sync, t()
@@ -49,7 +65,6 @@ src/
       HowItWorks.jsx     # 4 numbered steps
       AreasSection.jsx   # 7 areas + "All UAE" card
       Reviews.jsx        # 3 placeholder reviews
-      FinalCta.jsx       # phone-first closing banner
     sections/
       CtaBanner.jsx      # closing call-to-action banner (last on every page)
     gallery/
@@ -75,7 +90,16 @@ src/
   pages/
     Home.jsx  Services.jsx  ServiceDetail.jsx
     Areas.jsx AreaDetail.jsx About.jsx Contact.jsx
-    Gallery.jsx  NotFound.jsx
+    Gallery.jsx  Quote.jsx  NotFound.jsx
+public/
+  sitemap.xml  robots.txt  og-image.png  favicon.svg  favicon-32.png
+  apple-touch-icon.png  gallery/01–09.svg
+scripts/
+  make-sitemap.mjs     # sitemap + robots from the page table
+  make-images.mjs      # Open Graph image + PNG icons (sharp)
+  audit-mobile.mjs     # 360px layout checks
+tests/
+  quote.test.mjs  seo.test.mjs  dom.test.mjs  harness.jsx  setup-dom.mjs
 ```
 
 ---
@@ -90,6 +114,7 @@ src/
 | `/areas`              | Areas overview                          |
 | `/areas/:slug`        | `abu-dhabi`, `al-ain`, `dubai`, `sharjah`, `ras-al-khaimah`, `fujairah`, `ruwais` |
 | `/gallery`            | Photo gallery with lightbox              |
+| `/quote`              | Get a free quote (validated form)        |
 | `/about`              | About us                                |
 | `/contact`            | Contact                                 |
 | `*`                   | 404                                     |
@@ -140,6 +165,8 @@ Arabic line uses the dedicated `--font-arabic` (Cairo) token.
 | Areas     | One block per emirate: moves within, moves between emirates, local neighbourhoods, quote link |
 | Gallery   | 9-photo grid with keyboard-accessible lightbox (←/→, Esc, click-outside)                     |
 | Contact   | Phone, WhatsApp, email placeholder, hours placeholder, map placeholder                      |
+| Quote     | Form → WhatsApp message: name, phone, service, from/to emirate + area, date, size, notes    |
+| 404       | Helpful links, phone, WhatsApp, closing CTA (marked `noindex`)                              |
 
 Every page ends with `<CtaBanner>` — the same phone-first banner, driven by the `cta`
 translation group. Pass `title` / `subtitle` / `phoneLabel` to override the copy per page.
@@ -151,15 +178,55 @@ Placeholders live in `public/gallery/01.svg … 09.svg`. To use real photos, dro
 entries, or add/remove entries and matching captions in `translations.js` →
 `galleryPage.captions`).
 
-### Before launch
+### Before launch — what is still a placeholder
 
-The Contact page intentionally ships with placeholders:
+| Replace | Where |
+| --- | --- |
+| **Logo** (real file) | `src/components/ui/Logo.jsx` + `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` |
+| **Gallery photos** | `public/gallery/01–09.svg` → real photos; update `src/config/gallery.js` |
+| **Reviews** | `home.reviews.*` in `src/i18n/translations.js` (badged “Sample review”) |
+| **Email** | `contactPage.emailValue` — `hello@discountmovers.example` |
+| **Opening hours** | `contactPage.hoursValue` / `hoursNote` (currently 7 AM – 11 PM, badged placeholder) |
+| **Map** | `contactPage.mapPlaceholder` → Google Maps `<iframe>` |
+| **Domain** | `SITE_URL` in `src/lib/seo.js` + absolute URLs in `index.html` |
+| **Social preview** | regenerate `og-image.png` with `npm run images` once the logo is final |
 
-- email — `contactPage.emailValue` (`hello@discountmovers.example`)
-- opening hours — `contactPage.hoursValue` / `hoursNote`
-- map — the dashed panel is a stand-in for the Google Maps embed (`contactPage.mapPlaceholder`)
+---
 
-Replace those strings (and the matching Arabic) and swap the gallery images.
+## Quote form
+
+`src/components/quote/QuoteForm.jsx` is reusable: pass `defaultService` to preselect a
+service, or `compact` to embed it without the card wrapper. Logic lives in
+`src/lib/quote.js` so it can be tested without React.
+
+- **Validation** — name (2+ characters), phone (UAE mobile `5XXXXXXXX` or landline
+  `2/3/4/6/7 XXXXXXX`), service, both emirates, both areas, date (today or later) and
+  property size. Notes are optional, capped at 500 characters (counter shown).
+  Errors render inline with `aria-invalid` + `role="alert"`, and focus jumps to the
+  first invalid field. `novalidate` is set so the messages stay consistent and translated.
+- **Phone format** — input is normalised to **+971 50 509 1592**; accepted forms include
+  `050 509 1592`, `0505091592`, `+971 50 509 1592`, `00971505091592` and `971505091592`.
+- **Submit** — builds a message and opens
+  `https://wa.me/971505091592?text=<encoded details>`, then shows an inline success panel
+  with a fallback link (for popup-blocked browsers) and a “Send another request” reset.
+
+### SEO
+
+- Per-page titles, descriptions and keywords live in `src/lib/seo.js` (EN + AR) and are
+  applied by `usePageMeta`, which also writes canonical, `hreflang`, Open Graph and
+  Twitter tags. The 404 route is `noindex`.
+- Static LocalBusiness/`MovingCompany` JSON-LD (phone, opening hours, 7 areas + country,
+  service catalog) sits in `index.html`, so crawlers see it without running JS.
+- `sitemap.xml` and `robots.txt` are generated from the same page table, so they cannot
+  drift: run `npm run sitemap` (the build does this automatically).
+- **Set the real domain** in one place: `SITE_URL` in `src/lib/seo.js` (and the absolute
+  URLs in `index.html`).
+
+### Performance
+
+- Every route except Home is code-split (`React.lazy` + one `<Suspense>` in `Layout`).
+- Gallery images use `width`/`height`, `loading="lazy"` and `decoding="async"`.
+- Cairo (Arabic font) is injected on demand — English visitors never download it.
 
 ---
 

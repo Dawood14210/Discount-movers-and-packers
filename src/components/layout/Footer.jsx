@@ -39,9 +39,9 @@ export default function Footer() {
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{t('footer.about')}</p>
             <p className="mt-5 font-heading text-sm font-semibold text-gold">{t('brand.tagline')}</p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <CallButton size="sm" />
-              <WhatsAppButton variant="ghost" size="sm" />
+            <div className="mt-5 flex flex-col gap-2.5 min-[400px]:flex-row min-[400px]:flex-wrap">
+              <CallButton size="sm" className="w-full min-[400px]:w-auto" />
+              <WhatsAppButton variant="ghost" size="sm" className="w-full min-[400px]:w-auto" />
             </div>
           </div>
 

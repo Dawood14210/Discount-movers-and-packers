@@ -1,15 +1,19 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout'
-import About from './pages/About'
-import AreaDetail from './pages/AreaDetail'
-import Areas from './pages/Areas'
-import Contact from './pages/Contact'
-import Gallery from './pages/Gallery'
 import Home from './pages/Home'
-import Quote from './pages/Quote'
-import NotFound from './pages/NotFound'
-import ServiceDetail from './pages/ServiceDetail'
-import Services from './pages/Services'
+
+// Everything except the home page is split into its own chunk so the first
+// mobile load only downloads what is on screen.
+const About = lazy(() => import('./pages/About'))
+const AreaDetail = lazy(() => import('./pages/AreaDetail'))
+const Areas = lazy(() => import('./pages/Areas'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Gallery = lazy(() => import('./pages/Gallery'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Quote = lazy(() => import('./pages/Quote'))
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
+const Services = lazy(() => import('./pages/Services'))
 
 /**
  * Route table. Everything renders inside the shared <Layout> (header, footer,

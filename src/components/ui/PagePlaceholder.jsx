@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../i18n/LanguageContext'
+import usePageMeta from '../../hooks/usePageMeta'
 import CtaBanner from '../sections/CtaBanner'
 import CallButton from '../ui/CallButton'
 import PageHero from '../layout/PageHero'
@@ -9,12 +9,9 @@ import PageHero from '../layout/PageHero'
  * Temporary shell for pages whose content is not written yet.
  * Uses the shared page hero, then shows a note and the closing CTA banner.
  */
-export default function PagePlaceholder({ eyebrow, title, subtitle, breadcrumbs }) {
+export default function PagePlaceholder({ eyebrow, title, subtitle, breadcrumbs, metaKey = 'notFound' }) {
   const { t } = useLanguage()
-
-  useEffect(() => {
-    document.title = `${title} — ${t('brand.name')}`
-  }, [title, t])
+  usePageMeta(metaKey)
 
   return (
     <>

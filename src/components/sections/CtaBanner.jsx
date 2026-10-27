@@ -69,13 +69,13 @@ export default function CtaBanner({
         </Reveal>
 
         <Reveal delay={210}>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <CallButton size="lg" label={callNowLabel ?? t('cta.callNow')} />
-            <WhatsAppButton variant="ghost" size="lg" />
+          <div className="mx-auto mt-7 flex max-w-sm flex-col items-stretch gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+            <CallButton size="lg" label={callNowLabel ?? t('cta.callNow')} className="w-full sm:w-auto" />
+            <WhatsAppButton variant="ghost" size="lg" className="w-full sm:w-auto" />
             {showQuoteLink && (
               <Link
                 to="/quote"
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10"
+                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10 sm:w-auto"
               >
                 {t('common.getQuote')}
                 <ArrowRightIcon className="size-4 rtl:rotate-180" />

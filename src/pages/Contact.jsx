@@ -1,6 +1,6 @@
 import { MAPS_HREF, PHONE_DISPLAY, PHONE_HREF, whatsappHref } from '../config/site'
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -23,7 +23,7 @@ function PlaceholderBadge({ label }) {
 
 export default function Contact() {
   const { t } = useLanguage()
-  usePageTitle(t('contactPage.title'))
+  usePageMeta('contact')
 
   return (
     <>

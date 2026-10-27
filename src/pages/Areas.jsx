@@ -1,6 +1,6 @@
 import { AREAS, whatsappHref } from '../config/site'
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -8,7 +8,7 @@ import { ArrowRightIcon, MapPinIcon } from '../components/ui/Icons'
 
 export default function Areas() {
   const { t } = useLanguage()
-  usePageTitle(t('areasPage.title'))
+  usePageMeta('areas')
 
   return (
     <>

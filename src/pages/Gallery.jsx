@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { GALLERY } from '../config/gallery'
 import { useLanguage } from '../i18n/LanguageContext'
-import usePageTitle from '../hooks/usePageTitle'
+import usePageMeta from '../hooks/usePageMeta'
 import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
 import Lightbox from '../components/gallery/Lightbox'
@@ -11,7 +11,7 @@ import { ArrowRightIcon } from '../components/ui/Icons'
 export default function Gallery() {
   const { t } = useLanguage()
   const [openIndex, setOpenIndex] = useState(null)
-  usePageTitle(t('galleryPage.title'))
+  usePageMeta('gallery')
 
   const captions = t('galleryPage.captions')
   const photos = GALLERY.map((item) => ({
@@ -31,7 +31,7 @@ export default function Gallery() {
 
       <section className="bg-white py-10 sm:py-14 lg:py-16" aria-label={t('galleryPage.title')}>
         <div className="container-page">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <ul className="grid grid-cols-2 gap-2.5 min-[400px]:gap-3 lg:grid-cols-3 lg:gap-4">
             {photos.map((photo, index) => (
               <Reveal as="li" key={photo.id} delay={(index % 3) * 60}>
                 <button
@@ -43,7 +43,10 @@ export default function Gallery() {
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    width="800"
+                    height="600"
                     loading="lazy"
+                    decoding="async"
                     className="aspect-4/3 w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   />
 

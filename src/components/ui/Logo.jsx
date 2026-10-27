@@ -68,7 +68,7 @@ export default function Logo({ variant = 'dark', className = '' }) {
       className={`group flex items-center gap-2.5 sm:gap-3 ${className}`}
     >
       <LogoMark className="h-10 w-auto shrink-0 sm:h-11" tone={variant} />
-      <span className="flex min-w-0 flex-col leading-none">
+      <span className="hidden min-w-0 flex-col leading-none min-[360px]:flex">
         <span
           className={`font-heading text-[15px] font-extrabold tracking-tight sm:text-base ${
             isLight ? 'text-white' : 'text-navy'
@@ -77,7 +77,7 @@ export default function Logo({ variant = 'dark', className = '' }) {
           {t('brand.short')}
         </span>
         <span
-          className={`mt-1 font-heading text-[9px] font-semibold tracking-[0.22em] uppercase sm:text-[10px] ${
+          className={`mt-1 hidden font-heading text-[9px] font-semibold tracking-[0.18em] uppercase min-[400px]:block sm:text-[10px] ${
             isLight ? 'text-gold-400' : 'text-gold'
           }`}
         >
