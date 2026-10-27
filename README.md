@@ -4,8 +4,8 @@ Marketing site for **Discount Movers & Packers**, a moving and packing company i
 Built with **React 19 + Vite + Tailwind CSS v4**, mobile-first, and fully bilingual
 (English / Arabic with RTL).
 
-> **Status:** foundation + **Home page** are complete. All other routes still render
-> a styled placeholder shell that the real content will drop into.
+> **Status:** Home, Services, About, Areas, Gallery and Contact are built. Only the
+> per-service and per-area detail pages still show a placeholder shell.
 
 ---
 
@@ -35,6 +35,9 @@ src/
   config/
     site.js              # phone / WhatsApp / services / areas / languages
     navigation.js        # primary nav items (shared by header + drawer)
+    gallery.js           # gallery photo list (swap the src values)
+  hooks/
+    usePageTitle.js      # keeps document.title in sync with page + language
   i18n/
     translations.js      # EN + AR dictionaries (dot-notation keys)
     LanguageContext.jsx   # language state, <html lang|dir> sync, t()
@@ -47,9 +50,14 @@ src/
       AreasSection.jsx   # 7 areas + "All UAE" card
       Reviews.jsx        # 3 placeholder reviews
       FinalCta.jsx       # phone-first closing banner
+    sections/
+      CtaBanner.jsx      # closing call-to-action banner (last on every page)
+    gallery/
+      Lightbox.jsx       # keyboard-accessible image lightbox
     layout/
       Layout.jsx         # header + <Outlet /> + footer + floating WhatsApp
       Header.jsx         # utility strip + sticky bar + menu toggle
+      PageHero.jsx       # shared inner-page hero (breadcrumbs + title)
       MobileNav.jsx      # accessible slide-in drawer
       Footer.jsx         # nav, services, areas, contact, bottom bar
       FloatingWhatsApp.jsx
@@ -66,7 +74,8 @@ src/
       ServiceIcons.jsx   # service / value icons
   pages/
     Home.jsx  Services.jsx  ServiceDetail.jsx
-    Areas.jsx AreaDetail.jsx About.jsx Contact.jsx NotFound.jsx
+    Areas.jsx AreaDetail.jsx About.jsx Contact.jsx
+    Gallery.jsx  NotFound.jsx
 ```
 
 ---
@@ -80,6 +89,7 @@ src/
 | `/services/:slug`     | `packing`, `shifting`, `handyman`, `furniture-moving` |
 | `/areas`              | Areas overview                          |
 | `/areas/:slug`        | `abu-dhabi`, `al-ain`, `dubai`, `sharjah`, `ras-al-khaimah`, `fujairah`, `ruwais` |
+| `/gallery`            | Photo gallery with lightbox              |
 | `/about`              | About us                                |
 | `/contact`            | Contact                                 |
 | `*`                   | 404                                     |
@@ -117,6 +127,39 @@ viewport, which animates opacity + a 14px lift over **500ms** with a small stagg
 
 All copy for these sections lives under the `home` group in `translations.js`, and the
 Arabic line uses the dedicated `--font-arabic` (Cairo) token.
+
+---
+
+## Pages
+
+| Page      | Content                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Home      | Hero, services, why choose us, how it works, areas, reviews, CTA banner                     |
+| Services  | One section per service: short description, “What’s included” list, **Request this service** |
+| About     | Company story, crew (4 roles), five working values                                          |
+| Areas     | One block per emirate: moves within, moves between emirates, local neighbourhoods, quote link |
+| Gallery   | 9-photo grid with keyboard-accessible lightbox (←/→, Esc, click-outside)                     |
+| Contact   | Phone, WhatsApp, email placeholder, hours placeholder, map placeholder                      |
+
+Every page ends with `<CtaBanner>` — the same phone-first banner, driven by the `cta`
+translation group. Pass `title` / `subtitle` / `phoneLabel` to override the copy per page.
+
+### Gallery photos
+
+Placeholders live in `public/gallery/01.svg … 09.svg`. To use real photos, drop them in
+`public/gallery/` and point `src` in `src/config/gallery.js` at the new files (keep nine
+entries, or add/remove entries and matching captions in `translations.js` →
+`galleryPage.captions`).
+
+### Before launch
+
+The Contact page intentionally ships with placeholders:
+
+- email — `contactPage.emailValue` (`hello@discountmovers.example`)
+- opening hours — `contactPage.hoursValue` / `hoursNote`
+- map — the dashed panel is a stand-in for the Google Maps embed (`contactPage.mapPlaceholder`)
+
+Replace those strings (and the matching Arabic) and swap the gallery images.
 
 ---
 

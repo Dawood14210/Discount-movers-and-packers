@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder photo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1A38"/><stop offset="1" stop-color="#1E3160"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9A24B"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9A24B"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <polygon points="0,600 0,300 300,0 520,0" fill="url(#g1)" opacity="0.16"/><polygon points="0,600 0,470 170,300 320,300" fill="url(#g2)" opacity="0.10"/>
+  <circle cx="400" cy="330" r="150" fill="#FFFFFF" fill-opacity="0.03"/>
+  <g fill="none" stroke="#F3E7C6" stroke-width="6" stroke-linejoin="round"><path d="M250 380v-60h300v60"/><path d="M250 380h300v50H250z"/><path d="M232 430v40M568 430v40"/><path d="M275 320v-25a15 15 0 0 1 15-15h55a15 15 0 0 1 15 15v25"/></g>
+  <g opacity="0.5">
+    <rect x="34" y="34" width="96" height="26" rx="13" fill="none" stroke="#C9A24B" stroke-opacity="0.55"/>
+    <text x="82" y="52" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#C9A24B">PHOTO 05</text>
+  </g>
+</svg>

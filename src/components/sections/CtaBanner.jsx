@@ -6,12 +6,22 @@ import Reveal from '../ui/Reveal'
 import WhatsAppButton from '../ui/WhatsAppButton'
 import { ArrowRightIcon, PhoneIcon } from '../ui/Icons'
 
-export default function FinalCta() {
+/**
+ * Closing call-to-action banner — the last section on every page.
+ * Copy defaults to the `cta` translation group; pages can override it if needed.
+ */
+export default function CtaBanner({
+  eyebrow,
+  title,
+  subtitle,
+  phoneLabel,
+  callNowLabel,
+  showQuoteLink = true,
+}) {
   const { t } = useLanguage()
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy" aria-labelledby="final-cta-heading">
-      {/* gold diagonal shapes */}
+    <section className="relative isolate overflow-hidden bg-navy" aria-labelledby="cta-banner-heading">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -end-20 -top-24 size-[340px] rotate-45 rounded-[2.5rem] bg-gold/[0.08] sm:size-[460px]" />
         <div className="absolute -start-16 -bottom-20 size-[240px] -rotate-12 rounded-[2rem] bg-gold/[0.05]" />
@@ -22,31 +32,30 @@ export default function FinalCta() {
         <Reveal>
           <p className="eyebrow justify-center text-gold-200">
             <span className="h-px w-6 bg-current" aria-hidden="true" />
-            {t('home.cta.eyebrow')}
+            {eyebrow ?? t('cta.eyebrow')}
             <span className="h-px w-6 bg-current" aria-hidden="true" />
           </p>
         </Reveal>
 
         <Reveal delay={60}>
           <h2
-            id="final-cta-heading"
+            id="cta-banner-heading"
             className="mx-auto mt-3 max-w-2xl font-heading text-[clamp(1.75rem,5.5vw,2.9rem)] leading-[1.12] font-extrabold tracking-tight text-white"
           >
-            {t('home.cta.title')}
+            {title ?? t('cta.title')}
           </h2>
         </Reveal>
 
         <Reveal delay={110}>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/60 sm:text-[15px]">
-            {t('home.cta.subtitle')}
+            {subtitle ?? t('cta.subtitle')}
           </p>
         </Reveal>
 
-        {/* Phone number */}
         <Reveal delay={160}>
           <div className="mt-7 flex flex-col items-center">
             <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold">
-              {t('home.cta.phoneLabel')}
+              {phoneLabel ?? t('cta.phoneLabel')}
             </span>
             <a
               href={PHONE_HREF}
@@ -61,15 +70,17 @@ export default function FinalCta() {
 
         <Reveal delay={210}>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <CallButton size="lg" label={t('home.cta.callNow')} />
+            <CallButton size="lg" label={callNowLabel ?? t('cta.callNow')} />
             <WhatsAppButton variant="ghost" size="lg" />
-            <Link
-              to="/contact"
-              className="inline-flex h-13 items-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10"
-            >
-              {t('common.getQuote')}
-              <ArrowRightIcon className="size-4 rtl:rotate-180" />
-            </Link>
+            {showQuoteLink && (
+              <Link
+                to="/contact"
+                className="inline-flex h-13 items-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10"
+              >
+                {t('common.getQuote')}
+                <ArrowRightIcon className="size-4 rtl:rotate-180" />
+              </Link>
+            )}
           </div>
         </Reveal>
       </div>

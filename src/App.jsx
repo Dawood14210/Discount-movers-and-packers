@@ -4,6 +4,7 @@ import About from './pages/About'
 import AreaDetail from './pages/AreaDetail'
 import Areas from './pages/Areas'
 import Contact from './pages/Contact'
+import Gallery from './pages/Gallery'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import ServiceDetail from './pages/ServiceDetail'
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="services/:slug" element={<ServiceDetail />} />
         <Route path="areas" element={<Areas />} />
         <Route path="areas/:slug" element={<AreaDetail />} />
+        <Route path="gallery" element={<Gallery />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
