@@ -90,14 +90,14 @@ export default function Header() {
               <span aria-hidden="true" className="hidden h-6 w-px bg-line lg:block" />
 
               {/* Header CTA — the orange button is the one loud element up here */}
-              <Button to="/quote" variant="primary" size="sm" className="hidden lg:inline-flex">
+              <Button to="/quote" variant="primary" size="sm" className="hidden md:inline-flex">
                 {t('nav.quote')}
                 <ArrowRightIcon className="size-4 rtl:rotate-180" />
               </Button>
 
               <a
                 href={PHONE_HREF}
-                className="hidden items-center gap-2 rounded-lg border border-line px-3 py-2 font-heading text-[13px] font-bold text-navy transition-colors hover:border-navy/40 lg:inline-flex"
+                className="hidden items-center gap-2 rounded-lg border border-line px-3 py-2 font-heading text-[13px] font-bold text-navy transition-colors hover:border-navy/40 xl:inline-flex"
               >
                 <PhoneIcon className="size-4 text-orange-700" />
                 <span dir="ltr">{PHONE_DISPLAY}</span>
