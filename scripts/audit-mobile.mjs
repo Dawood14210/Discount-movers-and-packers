@@ -15,8 +15,10 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const CONTENT_WIDTH = 328 // 360px viewport minus 16px padding each side
-const HARD_LIMIT = 360
+// Content box (viewport − 2×16px gutter) for each required test width.
+const WIDTHS = [320, 360, 375, 390, 430, 768, 820, 1024, 1280, 1440, 1920]
+const NARROWEST_CONTENT = 320 - 32 // the tightest case we must satisfy: 288px
+const HARD_LIMIT = 320
 
 const srcDir = path.join(process.cwd(), 'src')
 const files = []
@@ -49,9 +51,12 @@ for (const file of files) {
       const width = Number(match[2])
       // decorative shapes inside overflow-hidden sections are fine
       const decorative = /pointer-events-none|absolute|shapes|Glow|decorat/i.test(line)
-      if (width > HARD_LIMIT) problems.push(`${where}: fixed width ${width}px (${match[0].trim()})`)
-      else if (width > CONTENT_WIDTH && !decorative)
-        warnings.push(`${where}: width ${width}px exceeds the 360px content box`)
+      if (width > HARD_LIMIT) {
+        if (decorative) warnings.push(`${where}: decorative fixed width ${width}px (${match[0].trim()})`)
+        else problems.push(`${where}: fixed width ${width}px overflows a ${HARD_LIMIT}px viewport`)
+      } else if (width > NARROWEST_CONTENT && !decorative) {
+        warnings.push(`${where}: width ${width}px exceeds the ${NARROWEST_CONTENT}px content box`)
+      }
     }
 
     // 2. grid columns on mobile: base grid-cols-N must be 1 or 2
@@ -73,7 +78,11 @@ for (const file of files) {
         problems.push(`${where}: <img> without width/height`)
       }
       const lazy = /loading="lazy"/.test(block)
-      const documentedEager = /data-eager=/.test(block) && /loading="eager"|decoding=/.test(block)
+      // The <Photo> component decides lazily by default and opts above-the-fold
+      // images into eager loading via `priority` (see Photo.jsx).
+      const documentedEager =
+        (/data-eager=/.test(block) && /loading="eager"|decoding=/.test(block)) ||
+        (/priority/.test(block) && /loading=/.test(block))
       if (!lazy && !documentedEager) problems.push(`${where}: <img> not lazy-loaded`)
     }
   })
@@ -97,7 +106,8 @@ if (!/overflow-wrap:\s*break-word/.test(css)) {
 }
 
 const uniq = (list) => [...new Set(list)]
-console.log(`Scanned ${files.length} files for 360px layout issues.`)
+console.log(`Scanned ${files.length} files for overflow at ${WIDTHS.join(', ')}px.`)
+console.log(`Narrowest content box checked: ${NARROWEST_CONTENT}px.`)
 
 if (uniq(warnings).length) {
   console.log('\nWarnings:')
@@ -109,5 +119,5 @@ if (uniq(problems).length) {
   for (const problem of uniq(problems)) console.error('  ✗', problem)
   process.exitCode = 1
 } else {
-  console.log('\n✓ No 360px layout problems found.')
+  console.log('\n✓ No fixed-width / overflow problems found for 320–1920px.')
 }

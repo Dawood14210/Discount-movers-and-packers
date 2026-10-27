@@ -3,9 +3,8 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import { WhatsAppIcon } from '../ui/Icons'
 
 /**
- * Floating WhatsApp button — fixed to the bottom-right of every page.
- * Kept physically on the right in both languages, with a safe-area inset so it
- * never collides with phone gesture bars.
+ * Floating WhatsApp action, fixed bottom-right on every page.
+ * Physically on the right in both languages, with a safe-area inset for phones.
  */
 export default function FloatingWhatsApp() {
   const { t, lang } = useLanguage()
@@ -21,17 +20,10 @@ export default function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label={t('aria.whatsappChat')}
       style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
-      className="group fixed right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.65)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:right-6"
+      className="group fixed end-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_10px_24px_-8px_rgba(16,42,67,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy sm:end-6"
     >
-      {/* Soft pulsing halo */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 rounded-full bg-whatsapp/45 motion-safe:animate-ping motion-safe:[animation-duration:2.6s]"
-      />
       <WhatsAppIcon className="size-7" />
-
-      {/* Desktop tooltip, sits to the left of the button in both directions */}
-      <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 md:block">
+      <span className="pointer-events-none absolute end-full me-3 hidden whitespace-nowrap rounded-lg bg-navy px-3 py-1.5 font-heading text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 md:block">
         {t('common.whatsapp')}
       </span>
     </a>

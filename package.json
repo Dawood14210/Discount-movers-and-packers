@@ -12,9 +12,12 @@
     "images": "node scripts/make-images.mjs",
     "sitemap": "node scripts/make-sitemap.mjs",
     "test:dom": "vite build --ssr tests/harness.jsx --outDir .test-build --logLevel warn && node tests/dom.test.mjs",
-    "test:all": "npm run test && npm run test:seo && npm run test:dom",
+    "test:all": "npm run test && npm run test:seo && npm run test:a11y && npm run test:design && npm run test:dom && npm run audit:mobile",
     "test:seo": "node tests/seo.test.mjs",
-    "audit:mobile": "node scripts/audit-mobile.mjs"
+    "audit:mobile": "node scripts/audit-mobile.mjs",
+    "test:a11y": "node tests/a11y.test.mjs",
+    "test:design": "node tests/design.test.mjs",
+    "photos": "node scripts/make-photos.mjs"
   },
   "repository": {
     "type": "git",

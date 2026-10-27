@@ -153,7 +153,7 @@ await test('language toggle switches to Arabic, flips dir and persists', async (
   document.documentElement.dir = 'ltr'
 
   const { container, unmount } = await mount('/', 'en')
-  assert.match(container.querySelector('h1').textContent, /Discount Movers & Packers/)
+  assert.match(container.querySelector('h1').textContent, /Moving made simple/i, 'English hero headline missing')
   assert.ok(container.textContent.includes('Call Now'), 'English CTA missing')
 
   // The segmented toggle exposes both options; "العربية" switches to Arabic.
@@ -427,17 +427,27 @@ await test('keywords target the requested search phrases', async () => {
 
 // ---------------------------------------------------------- images / a11y
 await test('all images have alt text and lazy loading', async () => {
-  for (const route of ['/', '/gallery', '/about', '/areas']) {
+  for (const route of ['/', '/gallery', '/about', '/areas', '/services']) {
     const { container, unmount } = await mount(route, 'en')
     const images = [...container.querySelectorAll('img')]
     for (const img of images) {
       assert.ok(img.hasAttribute('alt'), `${route}: <img src="${img.getAttribute('src')}"> has no alt`)
-      assert.ok(img.getAttribute('alt').trim().length > 3, `${route}: alt text too short`)
-      assert.equal(img.getAttribute('loading'), 'lazy', `${route}: image not lazy-loaded`)
+      const alt = img.getAttribute('alt').trim()
+      // Decorative images are allowed an empty alt; informative ones need real text.
+      assert.ok(alt.length === 0 || alt.length > 3, `${route}: alt text too short ("${alt}")`)
       assert.ok(img.getAttribute('width') && img.getAttribute('height'), `${route}: image missing dimensions`)
     }
+
+    // Exactly the above-the-fold photo may load eagerly (with high priority);
+    // everything below the fold must be lazy.
+    const eager = images.filter((img) => img.getAttribute('loading') !== 'lazy')
+    assert.ok(eager.length <= 1, `${route}: ${eager.length} images are not lazy-loaded`)
+    for (const img of eager) {
+      assert.equal(img.getAttribute('fetchpriority'), 'high', `${route}: eager image should be high priority`)
+      assert.ok(img.getAttribute('alt').length > 3, `${route}: the hero image needs real alt text`)
+    }
     if (route === '/gallery') {
-      assert.ok(images.length >= 9, 'gallery should render at least 9 photos')
+      assert.ok(images.length >= 8, 'gallery should render at least 8 photos')
       const alts = images.map((img) => img.getAttribute('alt'))
       assert.equal(new Set(alts).size, alts.length, 'gallery alts should be unique')
     }

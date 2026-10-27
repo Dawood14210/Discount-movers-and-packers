@@ -21,9 +21,12 @@ npm run preview        # preview the production build
 npm run test           # quote logic (phone, validation, WhatsApp message)
 npm run test:dom       # every link, the language toggle and the quote form (jsdom)
 npm run test:seo       # head tags, JSON-LD, sitemap, robots, favicons
-npm run audit:mobile   # 360px layout rules (fixed widths, grids, images)
+npm run test:a11y      # WCAG AA contrast for every token pairing in use
+npm run test:design    # palette/design-system regression guard
+npm run audit:mobile   # overflow rules for 320–1920px
 npm run test:all       # all of the above
 
+npm run photos         # rebuild responsive WebP/JPEG + src/config/images.js (sharp)
 npm run images         # regenerate og-image.png + PNG favicons (sharp)
 npm run sitemap        # regenerate sitemap.xml + robots.txt
 ```
@@ -46,6 +49,8 @@ src/
     site.js              # phone / WhatsApp / services / areas / languages
     navigation.js        # primary nav items (shared by header + drawer)
     gallery.js           # gallery photo list (swap the src values)
+  config/
+    images.js           # generated photo manifest (dimensions, srcsets, alt text)
   hooks/
     usePageMeta.js       # per-page title, description, keywords, canonical, OG/Twitter
   lib/
@@ -65,6 +70,7 @@ src/
       HowItWorks.jsx     # 4 numbered steps
       AreasSection.jsx   # 7 areas + "All UAE" card
       Reviews.jsx        # 3 placeholder reviews
+      TrustStrip.jsx     # verified facts (coverage, hours, quote channel)
     sections/
       CtaBanner.jsx      # closing call-to-action banner (last on every page)
     gallery/
@@ -78,11 +84,12 @@ src/
       FloatingWhatsApp.jsx
       ScrollToTop.jsx
     ui/
-      Logo.jsx           # placeholder DM / roof / truck mark
+      Button.jsx         # one button for the whole site (variants + sizes)
+      Photo.jsx          # responsive <picture> with WebP/JPEG srcsets
+      Logo.jsx           # original DM / roof / truck mark in a navy lockup
       LanguageToggle.jsx  # segmented (EN | ع) + compact variant
       CallButton.jsx      # red "Call Now" (tel:)
       WhatsAppButton.jsx  # green / outline / ghost variants
-      PagePlaceholder.jsx # temporary page shell used by every route
       Reveal.jsx         # subtle scroll-in animation wrapper
       SectionHeading.jsx # eyebrow + title + subtitle (+ optional action link)
       Icons.jsx          # inline SVG icon set
@@ -93,13 +100,15 @@ src/
     Gallery.jsx  Quote.jsx  NotFound.jsx
 public/
   sitemap.xml  robots.txt  og-image.png  favicon.svg  favicon-32.png
-  apple-touch-icon.png  gallery/01–09.svg
+  apple-touch-icon.png  images/ (responsive photo sets)
 scripts/
+  make-photos.mjs      # responsive WebP/JPEG + photo manifest
   make-sitemap.mjs     # sitemap + robots from the page table
   make-images.mjs      # Open Graph image + PNG icons (sharp)
   audit-mobile.mjs     # 360px layout checks
 tests/
-  quote.test.mjs  seo.test.mjs  dom.test.mjs  harness.jsx  setup-dom.mjs
+  quote.test.mjs  seo.test.mjs  a11y.test.mjs  design.test.mjs  dom.test.mjs
+  harness.jsx  setup-dom.mjs
 ```
 
 ---
@@ -159,8 +168,10 @@ Arabic line uses the dedicated `--font-arabic` (Cairo) token.
 
 | Page      | Content                                                                                   |
 | --------- | ----------------------------------------------------------------------------------------- |
-| Home      | Hero, services, why choose us, how it works, areas, reviews, CTA banner                     |
-| Services  | One section per service: short description, “What’s included” list, **Request this service** |
+| Home      | Hero (photo + 2 CTAs), trust strip, services, why choose us, how it works, areas, reviews, CTA |
+| Services  | One section per service: photo, description, “What’s included”, **Request this service**      |
+| Service detail | Photo, included list, 3-step process, areas sidebar, other services, request CTA        |
+| Area detail    | Within / between emirates, neighbourhoods, available services, quote link               |
 | About     | Company story, crew (4 roles), five working values                                          |
 | Areas     | One block per emirate: moves within, moves between emirates, local neighbourhoods, quote link |
 | Gallery   | 9-photo grid with keyboard-accessible lightbox (←/→, Esc, click-outside)                     |
@@ -182,8 +193,8 @@ entries, or add/remove entries and matching captions in `translations.js` →
 
 | Replace | Where |
 | --- | --- |
-| **Logo** (real file) | `src/components/ui/Logo.jsx` + `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` |
-| **Gallery photos** | `public/gallery/01–09.svg` → real photos; update `src/config/gallery.js` |
+| **Logo** (real file) | `src/components/ui/Logo.jsx` (mark preserved in the new lockup) + `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` |
+| **Gallery photos** | AI placeholder photography in `public/images/src` → real photos of your moves; then `npm run photos` |
 | **Reviews** | `home.reviews.*` in `src/i18n/translations.js` (badged “Sample review”) |
 | **Email** | `contactPage.emailValue` — `hello@discountmovers.example` |
 | **Opening hours** | `contactPage.hoursValue` / `hoursNote` (currently 7 AM – 11 PM, badged placeholder) |
@@ -230,24 +241,45 @@ service, or `compact` to embed it without the card wrapper. Logic lives in
 
 ---
 
-## Design tokens
+## Design system
 
-Defined in `src/index.css` under `@theme`, so they are available as Tailwind
-utilities (`bg-navy`, `text-gold`, `border-brand-red`, …).
+Modern corporate logistics: navy structure, orange actions, light-grey section
+rhythm, real photography. All tokens live in `src/index.css` under `@theme`, so they
+are used directly as utilities (`bg-navy`, `text-muted`, `border-line`, …).
 
-| Token                  | Value     | Use                                        |
-| ---------------------- | --------- | ------------------------------------------ |
-| `navy`                 | `#0B1630` | Primary dark surface, headings, footer      |
-| `navy-600/500/700`     | tints     | Hover states, subtle panels                 |
-| `gold`                 | `#C9A24B` | Accents, eyebrows, rules, active underline  |
-| `brand-red`            | `#E31B23` | **Call Now** CTA only                       |
-| `azure`                | `#2A2AFF` | Rare highlights (e.g. inline links)         |
-| `whatsapp`             | `#25D366` | Floating WhatsApp / WhatsApp buttons        |
+| Token | Value | Use |
+| --- | --- | --- |
+| `navy` | `#102A43` | Header, footer, headings, dark CTA blocks |
+| `navy-700` | `#243B53` | Secondary navy: sub-headlines, hover states |
+| `orange` | `#F5A623` | Primary CTAs, active nav underline, icons on navy |
+| `orange-700` | `#8F5308` | Orange used as **text** on light surfaces (6.2:1) |
+| `orange-100` | `#FDF1DC` | Icon tiles, highlight panel |
+| `surface` | `#F5F7FA` | Alternating section background |
+| `ink` / `muted` | `#182230` / `#526273` | Body copy / supporting copy |
+| `line` | `#DCE3EA` | Card and section borders |
+| `field-line` | `#7D8B99` | Form-control borders (3.5:1 non-text contrast) |
+| `success` / `error` | `#237A57` / `#C0392B` | Confirmation / validation |
+| `whatsapp` | `#0F7A42` | WhatsApp buttons (white text passes AA) |
+| `logo-red` | `#E31B23` | Inside the logo mark only — the original brand red |
 
-Typography: **Poppins** for headings, **Inter** for body, **Cairo** for Arabic.
-The font stacks are swapped automatically for RTL via `[dir='rtl']`.
+Typography: **Manrope** for headings (800/700), **Inter** for body, **Cairo** for
+Arabic (loaded on demand). Heading sizes use `clamp()` — hero `2rem → 3.75rem`,
+section headings `1.6rem → 2.4rem`, body `15–16px`.
 
-Helpful component classes: `.container-page` (consistent gutters) and `.eyebrow`.
+Reusable pieces:
+
+- `.container-page` — 1320px max width with fluid gutters
+- `.section` — responsive vertical rhythm
+- `.card` / `.card-hover` — one card shell and one hover behaviour
+- `.eyebrow` — small uppercase label
+- `Button` — variants `primary | secondary | outline | outline-light | ghost | whatsapp`
+  with 40/44/52px heights and shared focus rings
+- `Photo` — responsive `<picture>` (WebP + JPEG srcsets, dimensions, lazy or priority)
+- `SectionHeading`, `PageHero`, `CtaBanner`, `Reveal`, `QuoteForm`
+
+Photography lives in `public/images` (responsive WebP/JPEG generated by
+`npm run photos` from `public/images/src`) and is described in `src/config/images.js`,
+which `Photo` reads for dimensions, srcsets and alt text.
 
 ---
 

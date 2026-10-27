@@ -11,20 +11,22 @@ import {
 import { ArrowRightIcon, CheckIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons'
 
 const fieldBase =
-  'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/30 transition ' +
-  'focus:border-gold focus:ring-2 focus:ring-gold/25 focus:outline-none'
+  'w-full min-h-11 rounded-lg border bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted/60 ' +
+  'transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15'
 
-const labelBase = 'mb-1.5 block font-heading text-[13px] font-semibold text-navy'
-const hintBase = 'mt-1 text-[11px] text-navy/40'
+const labelBase = 'mb-1.5 block font-heading text-[13px] font-bold text-navy'
+const hintBase = 'mt-1 text-[11.5px] text-muted'
 
 function fieldClass(error) {
-  return `${fieldBase} ${error ? 'border-brand-red ring-2 ring-brand-red/15' : 'border-navy/15'}`
+  return `${fieldBase} ${
+    error ? 'border-error ring-2 ring-error/15' : 'border-field-line hover:border-navy/50'
+  }`
 }
 
 function FieldError({ id, message }) {
   if (!message) return null
   return (
-    <p id={id} role="alert" className="mt-1 text-[11px] font-medium text-brand-red">
+    <p id={id} role="alert" className="mt-1 text-[12px] font-semibold text-error">
       {message}
     </p>
   )
@@ -153,27 +155,27 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
   }
 
   return (
-    <div className={compact ? '' : 'rounded-2xl border border-navy/10 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6 lg:p-8'}>
+    <div className={compact ? '' : 'card p-5 sm:p-6 lg:p-7'}>
       {/* Success panel */}
       {submitted && (
         <div
           role="status"
           aria-live="polite"
-          className="mb-6 rounded-xl border border-whatsapp/30 bg-whatsapp/[0.07] p-4 sm:p-5"
+          className="mb-6 rounded-lg border border-success/30 bg-success/[0.07] p-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-success text-white">
               <CheckIcon className="size-4" />
             </span>
             <div className="min-w-0">
               <h3 className="font-heading text-sm font-bold text-navy">{t('quotePage.successTitle')}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-navy/60">{t('quotePage.successBody')}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted">{t('quotePage.successBody')}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <a
                   href={submitted.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-xs font-semibold text-white transition hover:bg-[#1eb856]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-whatsapp px-4 font-heading text-xs font-bold text-white transition hover:bg-[#0b6436]"
                 >
                   <WhatsAppIcon className="size-3.5" />
                   {t('quotePage.openWhatsapp')}
@@ -181,7 +183,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex h-9 cursor-pointer items-center rounded-full border border-navy/15 px-4 text-xs font-semibold text-navy transition hover:border-navy/30"
+                  className="inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-line px-4 font-heading text-xs font-bold text-navy transition hover:border-navy/40"
                 >
                   {t('quotePage.sendAnother')}
                 </button>
@@ -192,13 +194,13 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
       )}
 
       <form ref={formRef} noValidate onSubmit={handleSubmit} className="space-y-5">
-        <p className="text-xs text-navy/40">{t('quotePage.requiredNote')}</p>
+        <p className="text-[12.5px] text-muted">{t('quotePage.requiredNote')}</p>
 
         {/* Name + phone */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-name`} className={labelBase}>
-              {t('quotePage.fields.name')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.name')} <span className="text-error">*</span>
             </label>
             <input
               id={`${formId}-name`}
@@ -217,7 +219,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
 
           <div>
             <label htmlFor={`${formId}-phone`} className={labelBase}>
-              {t('quotePage.fields.phone')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.phone')} <span className="text-error">*</span>
             </label>
             <input
               id={`${formId}-phone`}
@@ -244,7 +246,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-service`} className={labelBase}>
-              {t('quotePage.fields.service')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.service')} <span className="text-error">*</span>
             </label>
             <select
               id={`${formId}-service`}
@@ -267,7 +269,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
 
           <div>
             <label htmlFor={`${formId}-propertySize`} className={labelBase}>
-              {t('quotePage.fields.property')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.property')} <span className="text-error">*</span>
             </label>
             <select
               id={`${formId}-propertySize`}
@@ -291,13 +293,13 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
 
         {/* From / to */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <fieldset className="rounded-xl border border-navy/10 bg-navy/[0.015] p-3.5">
+          <fieldset className="rounded-lg border border-line bg-surface/60 p-3.5">
             <legend className="px-1 font-heading text-[13px] font-bold text-navy">
-              {t('quotePage.fields.from')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.from')} <span className="text-error">*</span>
             </legend>
             <div className="space-y-3">
               <div>
-                <label htmlFor={`${formId}-fromEmirate`} className="mb-1 block text-[11px] font-medium text-navy/55">
+                <label htmlFor={`${formId}-fromEmirate`} className="mb-1 block text-[12px] font-semibold text-muted">
                   {t('quotePage.fields.fromEmirate')}
                 </label>
                 <select
@@ -320,7 +322,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
               </div>
 
               <div>
-                <label htmlFor={`${formId}-fromArea`} className="mb-1 block text-[11px] font-medium text-navy/55">
+                <label htmlFor={`${formId}-fromArea`} className="mb-1 block text-[12px] font-semibold text-muted">
                   {t('quotePage.fields.fromArea')}
                 </label>
                 <input
@@ -339,13 +341,13 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
             </div>
           </fieldset>
 
-          <fieldset className="rounded-xl border border-navy/10 bg-navy/[0.015] p-3.5">
+          <fieldset className="rounded-lg border border-line bg-surface/60 p-3.5">
             <legend className="px-1 font-heading text-[13px] font-bold text-navy">
-              {t('quotePage.fields.to')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.to')} <span className="text-error">*</span>
             </legend>
             <div className="space-y-3">
               <div>
-                <label htmlFor={`${formId}-toEmirate`} className="mb-1 block text-[11px] font-medium text-navy/55">
+                <label htmlFor={`${formId}-toEmirate`} className="mb-1 block text-[12px] font-semibold text-muted">
                   {t('quotePage.fields.toEmirate')}
                 </label>
                 <select
@@ -368,7 +370,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
               </div>
 
               <div>
-                <label htmlFor={`${formId}-toArea`} className="mb-1 block text-[11px] font-medium text-navy/55">
+                <label htmlFor={`${formId}-toArea`} className="mb-1 block text-[12px] font-semibold text-muted">
                   {t('quotePage.fields.toArea')}
                 </label>
                 <input
@@ -392,7 +394,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-date`} className={labelBase}>
-              {t('quotePage.fields.date')} <span className="text-brand-red">*</span>
+              {t('quotePage.fields.date')} <span className="text-error">*</span>
             </label>
             <input
               id={`${formId}-date`}
@@ -412,7 +414,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
           </div>
 
           <div className="flex items-end">
-            <p className="w-full rounded-xl border border-dashed border-navy/15 px-3.5 py-2.5 text-[11px] leading-relaxed text-navy/45">
+            <p className="w-full rounded-lg border border-dashed border-line bg-surface px-3.5 py-2.5 text-[12px] leading-relaxed text-muted">
               {t('quotePage.formNote')}
             </p>
           </div>
@@ -440,7 +442,7 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
               {t('quotePage.fields.notesHint')}
             </p>
             <span
-              className={`mt-1 text-[11px] tabular-nums ${notesCount > 500 ? 'text-brand-red' : 'text-navy/35'}`}
+              className={`mt-1 text-[11.5px] font-semibold tabular-nums ${notesCount > 500 ? 'text-error' : 'text-muted'}`}
             >
               {notesCount}/500
             </span>
@@ -449,10 +451,10 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
         </div>
 
         {/* Submit */}
-        <div className="flex flex-col gap-3 border-t border-navy/8 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="submit"
-            className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-heading text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#1eb856] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp active:translate-y-0 sm:w-auto"
+            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-whatsapp px-6 font-heading text-sm font-bold text-white transition-colors hover:bg-[#0b6436] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy sm:w-auto"
           >
             <WhatsAppIcon className="size-4" />
             {t('quotePage.submit')}
@@ -461,9 +463,9 @@ export default function QuoteForm({ defaultService = '', compact = false, onSubm
 
           <a
             href={PHONE_HREF}
-            className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-navy transition hover:text-brand-red"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 font-heading text-sm font-bold text-navy transition-colors hover:text-orange-700"
           >
-            <PhoneIcon className="size-4 text-navy/40" />
+            <PhoneIcon className="size-4 text-orange-700" />
             <span dir="ltr">{PHONE_DISPLAY}</span>
           </a>
         </div>

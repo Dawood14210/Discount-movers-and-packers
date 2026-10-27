@@ -3,8 +3,9 @@ import Hero from '../components/home/Hero'
 import HowItWorks from '../components/home/HowItWorks'
 import Reviews from '../components/home/Reviews'
 import ServicesStrip from '../components/home/ServicesStrip'
-import CtaBanner from '../components/sections/CtaBanner'
+import TrustStrip from '../components/home/TrustStrip'
 import WhyChooseUs from '../components/home/WhyChooseUs'
+import CtaBanner from '../components/sections/CtaBanner'
 import usePageMeta from '../hooks/usePageMeta'
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       <ServicesStrip />
       <WhyChooseUs />
       <HowItWorks />

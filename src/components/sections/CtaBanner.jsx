@@ -1,91 +1,71 @@
-import { Link } from 'react-router-dom'
 import { PHONE_DISPLAY, PHONE_HREF } from '../../config/site'
 import { useLanguage } from '../../i18n/LanguageContext'
-import CallButton from '../ui/CallButton'
+import Button from '../ui/Button'
 import Reveal from '../ui/Reveal'
-import WhatsAppButton from '../ui/WhatsAppButton'
-import { ArrowRightIcon, PhoneIcon } from '../ui/Icons'
+import { ArrowRightIcon, ClockIcon, PhoneIcon } from '../ui/Icons'
 
 /**
- * Closing call-to-action banner — the last section on every page.
- * Copy defaults to the `cta` translation group; pages can override it if needed.
+ * Closing call-to-action, used as the last section on every page.
+ * Navy block with a single orange action — the conversion end-point.
  */
-export default function CtaBanner({
-  eyebrow,
-  title,
-  subtitle,
-  phoneLabel,
-  callNowLabel,
-  showQuoteLink = true,
-}) {
+export default function CtaBanner({ eyebrow, title, subtitle, phoneLabel, callNowLabel, showQuoteLink = true }) {
   const { t } = useLanguage()
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy" aria-labelledby="cta-banner-heading">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -end-20 -top-24 size-[340px] rotate-45 rounded-[2.5rem] bg-gold/[0.08] sm:size-[460px]" />
-        <div className="absolute -start-16 -bottom-20 size-[240px] -rotate-12 rounded-[2rem] bg-gold/[0.05]" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(42,42,255,0.14),transparent_65%)]" />
-      </div>
-
-      <div className="container-page py-12 text-center sm:py-16 lg:py-20">
-        <Reveal>
-          <p className="eyebrow justify-center text-gold-200">
-            <span className="h-px w-6 bg-current" aria-hidden="true" />
-            {eyebrow ?? t('cta.eyebrow')}
-            <span className="h-px w-6 bg-current" aria-hidden="true" />
-          </p>
-        </Reveal>
-
-        <Reveal delay={60}>
-          <h2
-            id="cta-banner-heading"
-            className="mx-auto mt-3 max-w-2xl font-heading text-[clamp(1.75rem,5.5vw,2.9rem)] leading-[1.12] font-extrabold tracking-tight text-white"
-          >
-            {title ?? t('cta.title')}
-          </h2>
-        </Reveal>
-
-        <Reveal delay={110}>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/60 sm:text-[15px]">
-            {subtitle ?? t('cta.subtitle')}
-          </p>
-        </Reveal>
-
-        <Reveal delay={160}>
-          <div className="mt-7 flex flex-col items-center">
-            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold">
-              {phoneLabel ?? t('cta.phoneLabel')}
-            </span>
-            <a
-              href={PHONE_HREF}
-              dir="ltr"
-              className="mt-2 inline-flex items-center gap-3 font-heading text-[clamp(1.9rem,8vw,3rem)] leading-none font-extrabold tracking-tight text-white transition-colors hover:text-gold-200"
+    <section className="bg-navy" aria-labelledby="cta-banner-heading">
+      <div className="container-page py-12 sm:py-14 lg:py-16">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          <Reveal>
+            <p className="eyebrow text-orange">
+              <span aria-hidden="true" className="h-px w-6 bg-current" />
+              {eyebrow ?? t('cta.eyebrow')}
+            </p>
+            <h2
+              id="cta-banner-heading"
+              className="mt-2.5 max-w-xl text-[clamp(1.6rem,3.6vw,2.4rem)] text-white"
             >
-              <PhoneIcon className="size-6 shrink-0 text-gold sm:size-7" />
-              {PHONE_DISPLAY}
-            </a>
-          </div>
-        </Reveal>
+              {title ?? t('cta.title')}
+            </h2>
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/65">
+              {subtitle ?? t('cta.subtitle')}
+            </p>
 
-        <Reveal delay={210}>
-          <div className="mx-auto mt-7 flex max-w-sm flex-col items-stretch gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
-            <CallButton size="lg" label={callNowLabel ?? t('cta.callNow')} className="w-full sm:w-auto" />
-            <WhatsAppButton variant="ghost" size="lg" className="w-full sm:w-auto" />
-            {showQuoteLink && (
-              <Link
-                to="/quote"
-                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full border border-gold/40 px-6 font-heading text-[15px] font-semibold text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:bg-gold/10 sm:w-auto"
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <Button href={PHONE_HREF} variant="primary" size="lg" className="w-full sm:w-auto">
+                <PhoneIcon className="size-[18px]" />
+                {callNowLabel ?? t('cta.callNow')}
+              </Button>
+              {showQuoteLink && (
+                <Button to="/quote" variant="outline-light" size="lg" className="w-full sm:w-auto">
+                  {t('common.getQuote')}
+                  <ArrowRightIcon className="size-4 rtl:rotate-180" />
+                </Button>
+              )}
+            </div>
+          </Reveal>
+
+          {/* Phone block */}
+          <Reveal delay={100}>
+            <div className="rounded-xl border border-white/15 bg-white/[0.06] p-5 sm:p-6">
+              <p className="font-heading text-[11px] font-extrabold tracking-[0.16em] uppercase text-orange">
+                {phoneLabel ?? t('cta.phoneLabel')}
+              </p>
+              <a
+                href={PHONE_HREF}
+                dir="ltr"
+                className="mt-1.5 flex items-center gap-2.5 font-heading text-[clamp(1.5rem,6vw,2rem)] font-extrabold tracking-tight text-white transition-colors hover:text-orange"
               >
-                {t('common.getQuote')}
-                <ArrowRightIcon className="size-4 rtl:rotate-180" />
-              </Link>
-            )}
-          </div>
-        </Reveal>
+                <PhoneIcon className="size-5 shrink-0 text-orange" />
+                {PHONE_DISPLAY}
+              </a>
+              <p className="mt-3 flex items-center gap-1.5 text-[13px] text-white/55">
+                <ClockIcon className="size-4 shrink-0 text-orange" />
+                {t('common.workingHours')}
+              </p>
+            </div>
+          </Reveal>
+        </div>
       </div>
-
-      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
     </section>
   )
 }

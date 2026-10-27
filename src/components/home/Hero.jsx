@@ -1,151 +1,128 @@
-import { Link } from 'react-router-dom'
 import { PHONE_DISPLAY, PHONE_HREF } from '../../config/site'
 import { useLanguage } from '../../i18n/LanguageContext'
-import CallButton from '../ui/CallButton'
+import Button from '../ui/Button'
+import Photo from '../ui/Photo'
 import Reveal from '../ui/Reveal'
-import WhatsAppButton from '../ui/WhatsAppButton'
-import { ArrowRightIcon, CheckIcon, MapPinIcon, PhoneIcon } from '../ui/Icons'
+import { ArrowRightIcon, CheckIcon, ClockIcon, PhoneIcon } from '../ui/Icons'
 
-/** Gold diagonal shapes used across the dark sections. */
-function GoldShapes({ className = '' }) {
-  return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
-      <div className="absolute -end-24 -top-28 size-[380px] rotate-45 rounded-[3rem] bg-gold/[0.07] sm:size-[520px]" />
-      <div className="absolute -end-6 top-1/3 hidden h-[260px] w-[120px] rotate-[26deg] bg-gradient-to-b from-gold/25 via-gold/10 to-transparent sm:block" />
-      <div className="absolute -start-20 -bottom-24 size-[280px] -rotate-12 rounded-[2.5rem] bg-gold/[0.05]" />
-      <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_10%_0%,rgba(42,42,255,0.12),transparent_60%)]" />
-    </div>
-  )
-}
-
+/**
+ * Homepage hero: benefit headline, two actions, phone proof and a photo of a
+ * real move in progress. Light background keeps it corporate; navy type carries
+ * the hierarchy and orange is reserved for the primary action.
+ */
 export default function Hero() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
-  const highlights = [t('home.hero.badgeOne'), t('home.hero.badgeTwo'), t('home.hero.badgeThree')]
-  const featuredAreas = ['abuDhabi', 'dubai', 'sharjah']
+  const points = [t('home.trust.areas'), t('home.trust.hours'), t('home.trust.quote')]
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
-      <GoldShapes />
-
-      <div className="container-page grid items-start gap-10 pt-10 pb-14 sm:pt-14 sm:pb-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12 lg:py-20">
-        {/* Copy + primary actions */}
+    <section className="border-b border-line bg-surface" aria-labelledby="hero-heading">
+      <div className="container-page grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
+        {/* Copy */}
         <div className="min-w-0">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-gold-200 sm:text-[11px]">
-              <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
+            <p className="eyebrow">
+              <span aria-hidden="true" className="h-px w-6 bg-current" />
               {t('home.hero.eyebrow')}
             </p>
           </Reveal>
 
           <Reveal delay={60}>
-            <h1 className="mt-4 font-heading text-[clamp(2.1rem,8vw,3.75rem)] leading-[1.05] font-extrabold tracking-tight text-white">
-              {t('home.hero.title')}
+            <h1
+              id="hero-heading"
+              className="mt-3 text-[clamp(2rem,6.4vw,3.75rem)] leading-[1.06] text-navy"
+            >
+              {t('home.hero.headlineTop')}
+              <span className="mt-1 block text-navy-700">{t('home.hero.headlineBottom')}</span>
             </h1>
           </Reveal>
 
-          <Reveal delay={110}>
+          <Reveal delay={100}>
             <p
               lang="ar"
               dir="rtl"
-              className="mt-3 font-arabic text-[clamp(1.35rem,5vw,1.9rem)] leading-tight font-bold text-gold-200"
+              className="mt-4 font-arabic text-[clamp(1.15rem,3.4vw,1.4rem)] font-bold text-orange-700"
             >
               {t('home.hero.arabicLine')}
             </p>
           </Reveal>
 
-          <Reveal delay={150}>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">
+          <Reveal delay={140}>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
               {t('home.hero.lead')}
             </p>
           </Reveal>
 
-          {/* Big phone number — the main conversion point on mobile */}
-          <Reveal delay={190}>
-            <div className="mt-7 inline-flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 backdrop-blur-sm sm:px-5">
-              <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold">
-                {t('home.hero.phoneLabel')}
-              </span>
-              <a
-                href={PHONE_HREF}
-                dir="ltr"
-                className="mt-1 inline-flex items-center gap-2.5 font-heading text-[clamp(1.6rem,7vw,2.4rem)] leading-none font-extrabold tracking-tight text-white transition-colors hover:text-gold-200"
-              >
-                <PhoneIcon className="size-5 shrink-0 text-gold sm:size-6" />
-                {PHONE_DISPLAY}
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={230}>
+          <Reveal delay={180}>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-              <CallButton size="lg" className="w-full sm:w-auto" />
-              <Link
-                to="/quote"
-                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 font-heading text-[15px] font-semibold text-navy transition duration-200 hover:-translate-y-0.5 hover:bg-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
-              >
+              <Button to="/quote" variant="primary" size="lg" className="w-full sm:w-auto">
                 {t('home.hero.quoteLabel')}
                 <ArrowRightIcon className="size-4 rtl:rotate-180" />
-              </Link>
+              </Button>
+              <Button to="/services" variant="outline" size="lg" className="w-full sm:w-auto">
+                {t('home.hero.secondaryLabel')}
+              </Button>
             </div>
           </Reveal>
 
-          <Reveal delay={270}>
-            <p className="mt-4 text-xs text-white/45">{t('home.hero.phoneNote')}</p>
+          <Reveal delay={220}>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-line pt-5">
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-2 font-heading text-[15px] font-extrabold text-navy transition-colors hover:text-orange-700"
+              >
+                <PhoneIcon className="size-[18px] text-orange-700" />
+                <span dir="ltr">{PHONE_DISPLAY}</span>
+              </a>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {points.map((point) => (
+                  <li key={point} className="inline-flex items-center gap-1.5 text-[13px] text-muted">
+                    <CheckIcon className="size-3.5 text-success" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         </div>
 
-        {/* Highlight card */}
-        <Reveal delay={140} className="w-full">
-          <div className="relative rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-5 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:p-6">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
-            />
-
-            <p className="font-heading text-lg font-bold text-white">{t('brand.tagline')}</p>
-
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-white/70">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
-                    <CheckIcon className="size-3" />
-                  </span>
-                  <span className="leading-snug">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 border-t border-white/10 pt-4">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-white/40">
-                <MapPinIcon className="size-3.5 text-gold" />
-                {t('home.areas.eyebrow')}
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {featuredAreas.map((key) => (
-                  <Link
-                    key={key}
-                    to="/areas"
-                    className="rounded-full border border-white/12 px-2.5 py-1 text-xs font-medium text-white/70 transition hover:border-gold/60 hover:text-gold-200"
-                  >
-                    {t(`areas.${key}`)}
-                  </Link>
-                ))}
-                <Link
-                  to="/areas"
-                  className="rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold-200 transition hover:bg-gold/25"
-                >
-                  + {t('areas.allUae')}
-                </Link>
-              </div>
+        {/* Photo */}
+        <Reveal delay={120} className="min-w-0">
+          <div className="relative">
+            <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-raised)]">
+              <Photo
+                name="hero-truck"
+                alt={t('home.hero.photoAlt', {}) || undefined}
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                aspect="4 / 3"
+                objectPosition="60% 55%"
+                className="w-full"
+              />
             </div>
 
-            <WhatsAppButton variant="ghost" size="sm" label={t('home.hero.whatsapp')} className="mt-5 w-full" />
+            {/* Phone card overlapping the photo */}
+            <div className="mt-3 rounded-xl border border-line bg-white p-3.5 shadow-[var(--shadow-raised)] sm:absolute sm:-bottom-6 sm:start-4 sm:mt-0 sm:max-w-[17rem]">
+              <p className="font-heading text-[10px] font-extrabold tracking-[0.16em] uppercase text-orange-700">
+                {t('home.hero.phoneLabel')}
+              </p>
+              <a
+                href={PHONE_HREF}
+                dir="ltr"
+                className="mt-1 flex items-center gap-2 font-heading text-xl font-extrabold tracking-tight text-navy transition-colors hover:text-orange-700"
+              >
+                <PhoneIcon className="size-4 shrink-0 text-navy" />
+                {PHONE_DISPLAY}
+              </a>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-muted">
+                <ClockIcon className="size-3.5 shrink-0" />
+                {t('home.hero.phoneNote')}
+              </p>
+            </div>
           </div>
+          {lang === 'ar' && <span className="sr-only">{t('brand.name')}</span>}
         </Reveal>
       </div>
-
-      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
     </section>
   )
 }

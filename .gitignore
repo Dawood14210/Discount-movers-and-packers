@@ -31,3 +31,6 @@ dist-ssr
 # Build/test artifacts
 .test-build
 .ssr-tmp
+
+# Editable photo sources (only needed to regenerate the optimised images)
+public/images/src

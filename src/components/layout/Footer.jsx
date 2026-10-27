@@ -1,124 +1,145 @@
 import { Link } from 'react-router-dom'
-import { AREAS, PHONE_DISPLAY, PHONE_HREF, SERVICES } from '../../config/site'
+import { AREAS, PHONE_DISPLAY, PHONE_HREF, SERVICES, whatsappHref } from '../../config/site'
 import { useLanguage } from '../../i18n/LanguageContext'
-import CallButton from '../ui/CallButton'
+import Button from '../ui/Button'
 import Logo from '../ui/Logo'
-import WhatsAppButton from '../ui/WhatsAppButton'
-import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from '../ui/Icons'
+import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons'
+
+const quickLinks = [
+  { to: '/', labelKey: 'nav.home' },
+  { to: '/services', labelKey: 'nav.services' },
+  { to: '/areas', labelKey: 'nav.areas' },
+  { to: '/gallery', labelKey: 'nav.gallery' },
+  { to: '/about', labelKey: 'nav.about' },
+  { to: '/quote', labelKey: 'nav.quote' },
+  { to: '/contact', labelKey: 'nav.contact' },
+]
 
 function FooterLink({ to, children }) {
   return (
     <Link
       to={to}
-      className="group inline-flex items-center gap-1.5 text-sm text-white/65 transition-colors hover:text-gold-200"
+      className="inline-flex items-center py-0.5 text-sm text-white/75 transition-colors hover:text-white"
     >
-      <span
-        aria-hidden="true"
-        className="me-1 h-px w-0 bg-gold transition-all duration-200 group-hover:w-3"
-      />
       {children}
     </Link>
   )
 }
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const year = new Date().getFullYear()
+  const whatsappMessage =
+    lang === 'ar'
+      ? 'مرحباً، أرغب في الحصول على عرض سعر لخدمة النقل.'
+      : 'Hello, I would like a quote for moving services.'
 
   return (
-    <footer className="relative mt-auto bg-navy text-white/70">
-      <div
-        aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-transparent via-gold/70 to-transparent"
-      />
-
+    <footer className="mt-auto bg-navy text-white/70">
       <div className="container-page py-12 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand + primary actions */}
           <div className="lg:col-span-4">
             <Logo variant="light" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{t('footer.about')}</p>
-            <p className="mt-5 font-heading text-sm font-semibold text-gold">{t('brand.tagline')}</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{t('footer.about')}</p>
+
             <div className="mt-5 flex flex-col gap-2.5 min-[400px]:flex-row min-[400px]:flex-wrap">
-              <CallButton size="sm" className="w-full min-[400px]:w-auto" />
-              <WhatsAppButton variant="ghost" size="sm" className="w-full min-[400px]:w-auto" />
+              <Button href={PHONE_HREF} variant="primary" size="sm" className="w-full min-[400px]:w-auto">
+                <PhoneIcon className="size-4" />
+                <span dir="ltr">{PHONE_DISPLAY}</span>
+              </Button>
+              <Button
+                href={whatsappHref(whatsappMessage)}
+                variant="outline-light"
+                size="sm"
+                className="w-full min-[400px]:w-auto"
+              >
+                <WhatsAppIcon className="size-4" />
+                {t('common.whatsapp')}
+              </Button>
             </div>
           </div>
 
           {/* Quick links */}
           <nav aria-label={t('footer.quickLinks')} className="lg:col-span-2">
-            <h2 className="font-heading text-xs font-bold tracking-[0.18em] uppercase text-white">
+            <h2 className="font-heading text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
               {t('footer.quickLinks')}
             </h2>
-            <div className="mt-4 flex flex-col items-start gap-2.5">
-              <FooterLink to="/">{t('nav.home')}</FooterLink>
-              <FooterLink to="/services">{t('nav.services')}</FooterLink>
-              <FooterLink to="/areas">{t('nav.areas')}</FooterLink>
-              <FooterLink to="/gallery">{t('nav.gallery')}</FooterLink>
-              <FooterLink to="/about">{t('nav.about')}</FooterLink>
-              <FooterLink to="/quote">{t('nav.quote')}</FooterLink>
-              <FooterLink to="/contact">{t('nav.contact')}</FooterLink>
-            </div>
+            <ul className="mt-3.5 flex flex-col">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <FooterLink to={link.to}>{t(link.labelKey)}</FooterLink>
+                </li>
+              ))}
+            </ul>
           </nav>
 
           {/* Services */}
           <nav aria-label={t('footer.services')} className="lg:col-span-3">
-            <h2 className="font-heading text-xs font-bold tracking-[0.18em] uppercase text-white">
+            <h2 className="font-heading text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
               {t('footer.services')}
             </h2>
-            <div className="mt-4 flex flex-col items-start gap-2.5">
+            <ul className="mt-3.5 flex flex-col">
               {SERVICES.map((service) => (
-                <FooterLink key={service.slug} to={`/services/${service.slug}`}>
-                  {t(`services.${service.key}`)}
-                </FooterLink>
+                <li key={service.slug}>
+                  <FooterLink to={`/services/${service.slug}`}>{t(`services.${service.key}`)}</FooterLink>
+                </li>
               ))}
-            </div>
+              <li>
+                <FooterLink to="/quote">{t('common.getQuote')}</FooterLink>
+              </li>
+            </ul>
           </nav>
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h2 className="font-heading text-xs font-bold tracking-[0.18em] uppercase text-white">
+            <h2 className="font-heading text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
               {t('footer.contact')}
             </h2>
-            <ul className="mt-4 flex flex-col gap-3 text-sm">
+            <ul className="mt-3.5 flex flex-col gap-3 text-sm">
               <li>
                 <a
                   href={PHONE_HREF}
-                  className="inline-flex items-center gap-2.5 font-heading font-semibold text-white transition hover:text-gold-200"
+                  className="inline-flex items-center gap-2.5 font-heading font-bold text-white transition-colors hover:text-orange"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-gold">
-                    <PhoneIcon className="size-4" />
-                  </span>
+                  <PhoneIcon className="size-4 shrink-0 text-orange" />
                   <span dir="ltr">{PHONE_DISPLAY}</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-gold">
-                  <ClockIcon className="size-4" />
-                </span>
-                <span className="pt-1.5 leading-snug">{t('common.workingHours')}</span>
+              <li>
+                <a
+                  href={whatsappHref(whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-white/70 transition-colors hover:text-white"
+                >
+                  <WhatsAppIcon className="size-4 shrink-0 text-orange" />
+                  {t('common.whatsapp')}
+                </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-gold">
-                  <MapPinIcon className="size-4" />
-                </span>
-                <span className="pt-1.5 leading-snug">{t('common.allUae')}</span>
+              <li className="flex items-start gap-2.5 text-white/60">
+                <ClockIcon className="mt-0.5 size-4 shrink-0 text-orange" />
+                <span className="leading-snug">{t('common.workingHours')}</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-white/60">
+                <MapPinIcon className="mt-0.5 size-4 shrink-0 text-orange" />
+                <span className="leading-snug">{t('common.allUae')}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Areas strip */}
+        {/* Service areas */}
         <div className="mt-10 border-t border-white/10 pt-7">
-          <h2 className="font-heading text-xs font-bold tracking-[0.18em] uppercase text-white/80">
+          <h2 className="font-heading text-[11px] font-extrabold tracking-[0.16em] uppercase text-white">
             {t('footer.areas')}
           </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-3.5 flex flex-wrap gap-x-5 gap-y-2">
             {AREAS.map((area) => (
               <li key={area.slug}>
                 <Link
                   to={`/areas/${area.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 text-xs font-medium text-white/70 transition hover:border-gold/60 hover:text-gold-200"
+                  className="text-sm text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   {t(`areas.${area.key}`)}
                 </Link>
@@ -127,27 +148,23 @@ export default function Footer() {
             <li>
               <Link
                 to="/areas"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1.5 text-xs font-semibold text-gold-200 transition hover:bg-gold/25"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-orange transition-colors hover:text-orange-700 hover:text-[#ffc266]"
               >
                 {t('areas.allUae')}
                 <ArrowRightIcon className="size-3.5 rtl:rotate-180" />
               </Link>
             </li>
           </ul>
-          <p className="mt-3 text-xs text-white/45">{t('footer.areasNote')}</p>
         </div>
       </div>
 
-      {/* Bottom bar — extra right padding keeps the floating WhatsApp button clear */}
+      {/* Bottom bar — right padding keeps the floating WhatsApp button clear */}
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 pr-16 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between md:pr-24">
+        <div className="container-page flex flex-col gap-1.5 py-5 pe-16 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between sm:pe-24">
           <p>
             © {year} {t('brand.name')}. {t('footer.rights')}
           </p>
-          <p className="inline-flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
-            {t('brand.tagline')}
-          </p>
+          <p className="font-heading font-semibold text-white/75">{t('brand.tagline')}</p>
         </div>
       </div>
     </footer>

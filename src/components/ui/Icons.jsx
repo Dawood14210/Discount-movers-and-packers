@@ -86,6 +86,16 @@ export function MailIcon({ className = 'size-5' }) {
   )
 }
 
+export function BoxIcon({ className = 'size-5' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M3.5 7.8 12 3.5l8.5 4.3v8.4L12 20.5l-8.5-4.3z" />
+      <path d="M3.5 7.8 12 12l8.5-4.2M12 12v8.5" />
+      <path d="m7.8 5.7 8.4 4.1" />
+    </svg>
+  )
+}
+
 export function CheckIcon({ className = 'size-4' }) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...base}>

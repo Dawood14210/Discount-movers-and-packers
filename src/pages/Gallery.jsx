@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { GALLERY } from '../config/gallery'
 import { useLanguage } from '../i18n/LanguageContext'
 import usePageMeta from '../hooks/usePageMeta'
-import CtaBanner from '../components/sections/CtaBanner'
 import PageHero from '../components/layout/PageHero'
+import CtaBanner from '../components/sections/CtaBanner'
 import Lightbox from '../components/gallery/Lightbox'
+import Photo from '../components/ui/Photo'
 import Reveal from '../components/ui/Reveal'
 import { ArrowRightIcon } from '../components/ui/Icons'
 
@@ -16,8 +17,8 @@ export default function Gallery() {
   const captions = t('galleryPage.captions')
   const photos = GALLERY.map((item) => ({
     ...item,
+    src: `/images/${item.name}-900.webp`,
     caption: captions[item.captionIndex] ?? `${t('galleryPage.captionPrefix')} ${item.id}`,
-    alt: captions[item.captionIndex] ?? `${t('galleryPage.captionPrefix')} ${item.id}`,
   }))
 
   return (
@@ -29,33 +30,30 @@ export default function Gallery() {
         breadcrumbs={[{ label: t('nav.gallery') }]}
       />
 
-      <section className="bg-white py-10 sm:py-14 lg:py-16" aria-label={t('galleryPage.title')}>
+      <section className="section" aria-label={t('galleryPage.title')}>
         <div className="container-page">
-          <ul className="grid grid-cols-2 gap-2.5 min-[400px]:gap-3 lg:grid-cols-3 lg:gap-4">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
             {photos.map((photo, index) => (
-              <Reveal as="li" key={photo.id} delay={(index % 3) * 60}>
+              <Reveal as="li" key={photo.id} delay={(index % 3) * 50}>
                 <button
                   type="button"
                   onClick={() => setOpenIndex(index)}
                   aria-label={`${t('galleryPage.openPhoto')}: ${photo.caption}`}
-                  className="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-navy/10 bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-line bg-surface text-start transition-shadow duration-200 hover:shadow-[var(--shadow-raised)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
                 >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-4/3 w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  <Photo
+                    name={photo.name}
+                    alt={photo.caption}
+                    sizes="(min-width: 1024px) 33vw, 50vw"
+                    aspect="4 / 3"
+                    className="w-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
 
-                  {/* caption + hover cue */}
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent p-3">
-                    <span className="line-clamp-2 text-[11px] leading-snug font-medium text-white/90 sm:text-xs">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent p-3">
+                    <span className="line-clamp-2 text-[11.5px] font-medium leading-snug text-white sm:text-xs">
                       {photo.caption}
                     </span>
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/90 text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100 max-sm:opacity-100">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-orange text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100 max-sm:opacity-100">
                       <ArrowRightIcon className="size-3.5 -rotate-45 rtl:rotate-45" />
                     </span>
                   </span>
@@ -64,9 +62,8 @@ export default function Gallery() {
             ))}
           </ul>
 
-          <Reveal delay={80}>
-            <p className="mt-6 flex items-start gap-2 rounded-xl border border-dashed border-azure/30 bg-azure/[0.04] px-4 py-3 text-xs leading-relaxed text-navy/55">
-              <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-azure" />
+          <Reveal delay={60}>
+            <p className="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-[12.5px] leading-relaxed text-muted">
               {t('galleryPage.placeholderNote')}
             </p>
           </Reveal>
