@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0B1630" />
+  <path d="M12 27 32 12l20 15" fill="none" stroke="#C9A24B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="32" y="45" text-anchor="middle" font-family="Poppins, Montserrat, Arial, sans-serif" font-size="23" font-weight="800" fill="#E31B23" letter-spacing="0.5">DM</text>
+  <path d="M20 50h13v5H20z" fill="#FFFFFF" opacity=".85" />
+  <path d="M35 52h4l3 2v1h-7z" fill="#FFFFFF" opacity=".85" />
+  <circle cx="25" cy="56" r="2" fill="#C9A24B" />
+  <circle cx="39" cy="56" r="2" fill="#C9A24B" />
+</svg>
