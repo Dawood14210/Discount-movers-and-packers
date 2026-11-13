@@ -188,10 +188,12 @@ h1, h2, h3, h4, h5, h6 { font-family: "Poppins", Arial, sans-serif; color: var(-
 /* ============================================================
    HERO SLIDER
    ============================================================ */
-.hero { position: relative; overflow: hidden; }
+/* All slides share one grid cell: hero height = tallest slide (never jumps) */
+.hero { position: relative; overflow: hidden; display: grid; min-height: 600px; }
 .hero-slide {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
   background-size: cover;
   background-position: center;
   opacity: 0;
@@ -200,7 +202,7 @@ h1, h2, h3, h4, h5, h6 { font-family: "Poppins", Arial, sans-serif; color: var(-
   display: flex;
   align-items: center;
 }
-.hero-slide.active { opacity: 1; visibility: visible; position: relative; }
+.hero-slide.active { opacity: 1; visibility: visible; z-index: 2; }
 .hero-slide::before {
   content: "";
   position: absolute;
@@ -638,7 +640,7 @@ h1, h2, h3, h4, h5, h6 { font-family: "Poppins", Arial, sans-serif; color: var(-
    ============================================================ */
 @media (max-width: 1024px) {
   .hero-content { max-width: 75%; }
-  .hero-slide { min-height: 479px; }
+  .hero { min-height: 479px; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .commitment-grid { grid-template-columns: repeat(2, 1fr); }
   .why-cards { grid-template-columns: repeat(2, 1fr); }
