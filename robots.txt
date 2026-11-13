@@ -1,0 +1,7 @@
+# Discount Movers & Packers — robots.txt
+# TODO(owner): replace [DOMAIN] with the final production domain (e.g. https://discountmovers.ae)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://[DOMAIN]/sitemap.xml
