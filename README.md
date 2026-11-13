@@ -1,6 +1,6 @@
 # Discount Movers & Packers — Website
 
-A complete static website for **Discount Movers & Packers** (UAE), designed in the style of [leaderrelocations.com](https://www.leaderrelocations.com/) with all company details swapped for the client's own.
+A static website for **Discount Movers & Packers** (UAE). No build step — plain HTML/CSS/JS.
 
 **We help you move** — Packing · Shifting · Handyman — serving Abu Dhabi, Al Ain, Dubai, Sharjah, Ras Al Khaimah, Fujairah & Ruwais (All UAE). Phone: **0505091592**
 
@@ -8,18 +8,41 @@ A complete static website for **Discount Movers & Packers** (UAE), designed in t
 
 | File | Description |
 |---|---|
-| `index.html` | Homepage — hero slider, about, coverage marquee, flip-box services, commitments, testimonials, animated stats, why-choose-us, CTA |
-| `about.html` | About page — story, values, stats, commitments |
-| `services.html` | Services — full service grid, coverage strip, how-it-works |
-| `contact.html` | Contact — quote form (opens WhatsApp prefilled), contact cards |
+| `index.html` | Homepage — hero slider with quick-quote form, services, pricing steps, FAQ |
+| `about.html` | Story, values, trust & credentials, stats |
+| `services.html` | Full service grid linking to each service page, how-it-works, FAQ |
+| `contact.html` | Quote form (opens WhatsApp prefilled; email fallback), contact cards |
+| `house-shifting.html` `villa-moves.html` `office-shifting.html` `packing-services.html` `handyman-services.html` | Service landing pages (FAQ + schema) |
+| `movers-dubai.html` `movers-abu-dhabi.html` `movers-sharjah.html` `movers-al-ain.html` | City landing pages (FAQ + schema) |
+| `privacy.html` | Privacy policy (UAE PDPL) |
+| `404.html` | Branded not-found page (`noindex`) |
+| `robots.txt` / `sitemap.xml` | SEO plumbing — replace `[DOMAIN]` before deploying |
 
-## Design system (mirrors Leader Relocations)
+## Placeholders — must be replaced before launch
 
-- **Font:** Poppins (300–800), Google Fonts
+See **PLACEHOLDERS.md** for the full list (domain, GTM ID, GSC verification, trade licence, prices, insurance details, review links, etc.).
+
+## Design system
+
+- **Font:** Poppins — **self-hosted** (weights 400/500/600/700 in `assets/fonts/`, OFL licence included). No Google Fonts requests.
 - **Container:** 1140px
-- **Colors:** navy `#1B3C89` (primary), red `#D8232A` (accent — brand red from the truck livery), blue `#1565C0`, grey text `#7A7A7A`, light `#F7F7F7`
-- **Components:** top bar, sticky header w/ fullscreen overlay menu, 600px fade hero slider w/ dots + arrows, image+badge about block, scrolling coverage marquee, 3D flip service cards (photo front → navy back), overlay commitment banner, testimonial carousel (7px accent top-border cards), navy stat counters (count-up on scroll), shadow why-choose cards, mega footer, fixed floating contact buttons (Contact / WhatsApp / Phone / Email)
-- **Motion:** scroll-reveal, count-up counters, auto-playing sliders, hover flips
+- **Colors:** navy `#1B3C89` (primary), red `#D8232A` (accent), blue `#1565C0`, grey text `#595959` (WCAG AA), light `#F7F7F7`, WhatsApp `#0F7A6E`
+- **Components:** top bar, sticky header with inline desktop nav (≥1025px) + fullscreen overlay menu (mobile), hero slider with pause control, coverage marquee, flip service cards (hover/tap/keyboard), testimonial scroll-snap carousel with controls, stat counters, FAQ accordions (`<details>`), mega footer, floating contact buttons
+
+## Images
+
+- `assets/img/*.webp` — WebP versions (all under 150 KB), served via `<picture>` with the JPG as fallback; CSS backgrounds use `image-set()`.
+- `truck.jpg` is the client's photo (resized to 1200px); most others are AI-generated placeholders — replace with real photos when available.
+- `og-share.jpg` is the social-share card; `apple-touch-icon.png` / `favicon.ico` are generated brand icons.
+
+## Caching / cache-busting
+
+There is no build step, so assets are referenced with a `?v=N` query string (currently **4**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=4`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
+
+## Analytics
+
+- Google Tag Manager snippet with placeholder ID `GTM-XXXXXXX` in every page — replace with the real container ID.
+- `main.js` pushes `dataLayer` events: `click_call`, `click_whatsapp`, `click_email`, `form_submit_quote`.
 
 ## Run locally
 
@@ -28,10 +51,8 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-No build step — plain HTML/CSS/JS.
+## Tools
 
-## Notes
-
-- The quote form composes a WhatsApp message to `wa.me/971505091592` (no backend needed).
-- Images are AI-generated placeholders plus the client's truck photo (`assets/img/truck.jpg`); logos are SVG (`logo.svg`, `logo-white.svg`).
-- Social links in the footer are placeholders (`#`) until real profiles are provided.
+- `tools/build_landing_pages.py` — regenerates the 9 landing pages + `privacy.html` + `404.html` (edit copy there and re-run).
+- `tools/test-quote-form.js` — `node tools/test-quote-form.js` verifies the WhatsApp/email message builders (regression test for the `&` encoding bug).
+- `tools/brand_images.py` — composites the real truck livery onto photos.
