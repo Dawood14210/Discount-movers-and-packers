@@ -344,7 +344,7 @@ h1, h2, h3, h4, h5, h6 { font-family: "Poppins", Arial, sans-serif; color: var(-
    ============================================================ */
 .commitment {
   position: relative;
-  background: url("../img/hero-shifting.jpg") center/cover no-repeat;
+  background: url("../img/hero-shifting.jpg?v=2") center/cover no-repeat;
   padding: 70px 0;
   overflow: hidden;
 }
@@ -550,7 +550,7 @@ h1, h2, h3, h4, h5, h6 { font-family: "Poppins", Arial, sans-serif; color: var(-
    PAGE HERO (inner pages)
    ============================================================ */
 .page-hero {
-  background: linear-gradient(rgba(16, 31, 75, 0.82), rgba(16, 31, 75, 0.82)), url("../img/hero-shifting.jpg") center/cover no-repeat;
+  background: linear-gradient(rgba(16, 31, 75, 0.82), rgba(16, 31, 75, 0.82)), url("../img/hero-shifting.jpg?v=2") center/cover no-repeat;
   padding: 90px 0 70px;
   text-align: center;
 }
