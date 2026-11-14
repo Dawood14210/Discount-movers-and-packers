@@ -403,9 +403,9 @@
   document.querySelectorAll(".flip-card").forEach(function (card) {
     card.addEventListener("click", function (e) {
       if (e.target.closest("a")) return; /* let links work */
-      if (window.matchMedia("(hover: none)").matches) {
-        card.classList.toggle("flipped");
-      }
+      /* click/tap flips on ANY device — hover can be unreliable
+         (iframes, touch laptops), so this guarantees the interaction */
+      card.classList.toggle("flipped");
     });
   });
 

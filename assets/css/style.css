@@ -51,7 +51,7 @@
   --light: #F5F5F5;
   --grey-bg: #F7F7F7;
   --white: #FFFFFF;
-  --whatsapp: #0F7A6E; /* darkened from #25D366 — 5.2:1 with white text/icons */
+  --whatsapp: #25D366; /* official WhatsApp green — button carries its own text label */
   --container: 1140px;
   --shadow: 0 0 30px rgba(0, 0, 0, 0.1);
   --radius: 3px;
@@ -378,8 +378,8 @@ summary:focus-visible {
   display: grid;
   place-items: center;
 }
-.hero-dot::before { content: ""; display: block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--white); background: transparent; transition: background 0.3s, transform 0.3s; }
-.hero-dot.active::before { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.hero-dot::before { content: ""; display: block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #000; background: transparent; transition: background 0.3s, transform 0.3s; }
+.hero-dot.active::before { background: var(--accent); border-color: #000; transform: scale(1.25); }
 
 .pause-btn {
   display: inline-flex;
@@ -782,7 +782,8 @@ summary:focus-visible {
 .float-btn:hover span, .float-btn:focus-visible span, .float-btn:focus-within span { max-width: 140px; opacity: 1; margin-left: 9px; }
 .float-btn svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
 .float-btn.contact { background: var(--primary); }
-.float-btn.whatsapp { background: var(--whatsapp); }
+.float-btn.whatsapp { background: var(--whatsapp); color: #075E54; } /* official green + white glyph; dark-teal hover label stays readable */
+.float-btn.whatsapp svg { fill: #FFFFFF; }
 .float-btn.phone { background: var(--accent); }
 .float-btn.email { background: var(--blue); }
 .float-btn:hover { filter: brightness(1.08); }
@@ -909,6 +910,10 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .coverage-track { animation: none; }
   html.js .reveal { opacity: 1; transform: none; }
   .pause-btn { display: none; }
+  /* Exception: the card flip is user-initiated interaction feedback (it only
+     moves when clicked/hovered/focused), not ambient motion — so it keeps a
+     short, gentle transition even with reduced motion preferred. */
+  .flip-inner { transition-duration: 0.35s !important; }
 }
 
 /* ============================================================
