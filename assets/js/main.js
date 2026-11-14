@@ -406,6 +406,12 @@
       /* click/tap flips on ANY device — hover can be unreliable
          (iframes, touch laptops), so this guarantees the interaction */
       card.classList.toggle("flipped");
+      /* just un-flipped while the pointer is still on the card? suppress the
+         hover flip until the pointer leaves, or the click looks dead */
+      if (!card.classList.contains("flipped")) card.classList.add("hover-off");
+    });
+    card.addEventListener("mouseleave", function () {
+      card.classList.remove("hover-off"); /* re-arm hover flipping */
     });
   });
 
