@@ -59,6 +59,19 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Floating pill scrollbar: transparent track (no hard-edged strip), navy
+   capsule inset from the viewport edge on all sides */
+html { scrollbar-width: thin; scrollbar-color: #1B3C89 transparent; }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: #1B3C89;
+  border-radius: 999px;
+  border: 3px solid transparent; /* inset on every side, incl. the screen edge */
+  background-clip: padding-box;  /* paint only inside the border → capsule */
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -490,8 +503,10 @@ summary:focus-visible {
 .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .flip-card { perspective: 1200px; height: 250px; cursor: pointer; }
 .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
-/* Flips on hover, on tap, AND on keyboard focus (so the back link is usable) */
-.flip-card:hover .flip-inner,
+/* Flips on hover, on tap, AND on keyboard focus (so the back link is usable).
+   .hover-off suppresses the hover flip right after a click-unflip, so the
+   card responds to the click instead of appearing stuck while hovered. */
+.flip-card:not(.hover-off):hover .flip-inner,
 .flip-card.flipped .flip-inner,
 .flip-card:focus-within .flip-inner { transform: rotateY(180deg); }
 .flip-front, .flip-back {
@@ -525,7 +540,6 @@ summary:focus-visible {
 .flip-back h3 { color: var(--white); font-size: 16px; font-weight: 500; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
 .flip-back p { color: rgba(255, 255, 255, 0.88); font-size: 13px; font-weight: 400; line-height: 1.6; margin-bottom: 20px; }
 .flip-back .btn { padding: 10px 22px; font-size: 11px; }
-.flip-back .btn-white:hover { color: var(--accent); }
 
 /* ============================================================
    COMMITMENT (banner over image)
@@ -716,8 +730,9 @@ summary:focus-visible {
   margin-bottom: 14px;
   position: relative;
   padding-bottom: 8px;
+  width: fit-content;
 }
-.footer-services h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 2px; background: var(--accent); }
+.footer-services h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); }
 .footer-services li { margin: 7px 0; }
 .footer-services a { color: rgba(255, 255, 255, 0.75); font-size: 13px; }
 .footer-services a:hover { color: var(--white); padding-left: 4px; }
@@ -726,8 +741,8 @@ summary:focus-visible {
 .footer-main .container { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 38px; }
 .footer-brand img { height: 64px; width: auto; margin-bottom: 18px; }
 .footer-brand p { line-height: 24px; color: rgba(255, 255, 255, 0.75); }
-.footer h4 { color: var(--white); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
-.footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: var(--accent); }
+.footer h4 { color: var(--white); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; position: relative; padding-bottom: 10px; width: fit-content; }
+.footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); }
 .footer-links li { margin: 9px 0; }
 .footer-links a { color: rgba(255, 255, 255, 0.75); }
 .footer-links a:hover { color: var(--white); padding-left: 5px; }
@@ -779,7 +794,11 @@ summary:focus-visible {
   transition: max-width 0.35s, opacity 0.3s, margin 0.3s;
   overflow: hidden;
 }
-.float-btn:hover span, .float-btn:focus-visible span, .float-btn:focus-within span { max-width: 140px; opacity: 1; margin-left: 9px; }
+/* Expand as a group: hovering (or tabbing) anywhere on the rail opens all
+   labels, and they stay open while moving between buttons — no collapse/
+   re-expand flicker when crossing the gaps between buttons. */
+.float-actions:hover .float-btn span,
+.float-actions:focus-within .float-btn span { max-width: 140px; opacity: 1; margin-left: 9px; }
 .float-btn svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
 .float-btn.contact { background: var(--primary); }
 .float-btn.whatsapp { background: var(--whatsapp); color: #075E54; } /* official green + white glyph; dark-teal hover label stays readable */
