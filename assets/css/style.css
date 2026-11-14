@@ -185,8 +185,8 @@ summary:focus-visible {
   transition: box-shadow 0.3s;
 }
 .header.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
-.header .container { display: flex; align-items: center; justify-content: space-between; min-height: 86px; gap: 20px; }
-.logo img { height: 66px; width: auto; }
+.header .container { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 20px; }
+.logo img { height: 58px; width: auto; }
 .logo { display: inline-flex; align-items: center; }
 
 /* Inline primary navigation — shown at 1025px and wider */
@@ -972,7 +972,7 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .form-row { grid-template-columns: 1fr; }
   .services-list-grid { grid-template-columns: 1fr; }
   .float-actions { top: auto; bottom: 16px; transform: none; }
-  .logo img { height: 54px; }
+  .logo img { height: 48px; }
   .section { padding: 48px 0; }
   .hero-arrows { display: none; }
   .hero-form { grid-template-columns: 1fr; }
