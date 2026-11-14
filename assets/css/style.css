@@ -387,24 +387,6 @@ summary:focus-visible {
 .hero-dot::before { content: ""; display: block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #000; background: transparent; transition: background 0.3s, transform 0.3s; }
 .hero-dot.active::before { background: var(--accent); border-color: #000; transform: scale(1.25); }
 
-.pause-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(16, 31, 75, 0.6);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 999px;
-  padding: 7px 16px;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.3s, border-color 0.3s;
-}
-.pause-btn:hover { background: var(--accent); border-color: var(--accent); }
 
 /* ---------- Compact quote form (bottom of the homepage) ---------- */
 .hero-form {
@@ -937,11 +919,13 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   }
   .coverage-track { animation: none; }
   html.js .reveal { opacity: 1; transform: none; }
-  .pause-btn { display: none; }
-  /* Exception: the card flip is user-initiated interaction feedback (it only
+    /* Exception: the card flip is user-initiated interaction feedback (it only
      moves when clicked/hovered/focused), not ambient motion — so it keeps a
      short, gentle transition even with reduced motion preferred. */
   .flip-inner { transition-duration: 0.35s !important; }
+  /* Exception: the hero slide change is a gentle opacity cross-fade (no
+     movement/scrolling), and autoplay now runs for everyone — keep it smooth. */
+  .hero-slide { transition-duration: 0.6s !important; }
 }
 
 /* ============================================================
