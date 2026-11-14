@@ -37,7 +37,7 @@ See **PLACEHOLDERS.md** for the full list (domain, GTM ID, GSC verification, tra
 
 ## Caching / cache-busting
 
-There is no build step, so assets are referenced with a `?v=N` query string (currently **34**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=34`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
+There is no build step, so assets are referenced with a `?v=N` query string (currently **37**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=37`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
 
 ## Analytics
 
