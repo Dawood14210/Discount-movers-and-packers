@@ -30,7 +30,7 @@ SKEL_STYLE = """  <style>
 
 SKELETON = """  <!-- Loading screen — animated truck preloader, removed by main.js once loaded -->
   <div class="skeleton" id="skeleton" aria-hidden="true">
-    <img src="assets/img/preloader.svg?v=39" alt="" width="196" height="122" decode="async">
+    <img src="assets/img/preloader.svg?v=40" alt="" width="196" height="122" decode="async">
   </div>
   <script>/* Loading screen: the white cover is up from the first paint; the truck itself
               fades in ONLY if the page is still loading after 700ms (fast loads just
@@ -60,7 +60,7 @@ TOPBAR = """  <!-- ============ TOP BAR ============ -->
 HEADER = """  <!-- ============ HEADER ============ -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=39" alt="Discount Movers &amp; Packers" width="474" height="112"></a>
+      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=40" alt="Discount Movers &amp; Packers" width="474" height="112"></a>
       <nav class="nav-inline" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -157,7 +157,7 @@ FOOTER = """  <!-- ============ FOOTER ============ -->
     <div class="footer-main">
       <div class="container">
         <div class="footer-brand">
-          <img src="assets/img/logo-footer.svg?v=39" alt="Discount Movers &amp; Packers" width="474" height="112">
+          <img src="assets/img/logo-footer.svg?v=40" alt="Discount Movers &amp; Packers" width="474" height="112">
           <p>We help you move. Discount Movers &amp; Packers is your trusted UAE partner for professional packing, shifting and handyman services — reliable crews, careful handling and affordable fixed prices across all seven emirates.</p>
         </div>
         <div>
@@ -258,11 +258,11 @@ def head_block(title, desc, path, robots="index,follow", extra_jsonld=""):
   <meta name="theme-color" content="#1B3C89">
   <!-- TODO(owner): replace with the real Search Console verification code -->
   <meta name="google-site-verification" content="[GOOGLE-SITE-VERIFICATION-CODE]">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=39">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=40">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=39">
-  <link rel="stylesheet" href="assets/css/style.css?v=39">
+  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=40">
+  <link rel="stylesheet" href="assets/css/style.css?v=40">
 {GTM_HEAD}
 {extra_jsonld}"""
 
@@ -275,18 +275,11 @@ def breadcrumb_schema(crumbs):
         indent=2) + "\n  </script>"
 
 
-def faq_schema(faq):
-    return "  <script type=\"application/ld+json\">\n  " + json.dumps(
-        {"@context": "https://schema.org", "@type": "FAQPage",
-         "mainEntity": [{"@type": "Question", "name": q,
-                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-        indent=2) + "\n  </script>"
-
 
 def picture(img, alt, w, h):
     return f"""            <picture>
-              <source type="image/webp" srcset="assets/img/{img}.webp?v=39">
-              <img src="assets/img/{img}.jpg?v=39" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+              <source type="image/webp" srcset="assets/img/{img}.webp?v=40">
+              <img src="assets/img/{img}.jpg?v=40" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
             </picture>"""
 
 
@@ -294,13 +287,7 @@ def make_landing(p):
     crumbs = [("Home", ""), ("Services", "services.html"), (p["crumb"], p["file"])]
     if p["kind"] == "city":
         crumbs = [("Home", ""), (p["crumb"], p["file"])]
-    extra = breadcrumb_schema(crumbs) + "\n" + faq_schema(p["faq"])
-
-    faq_html = "\n".join(
-        f"""        <details>
-          <summary>{q}</summary>
-          <div class="faq-a"><p>{a}</p></div>
-        </details>""" for q, a in p["faq"])
+    extra = breadcrumb_schema(crumbs)
 
     related = "\n".join(f'          <a href="{href}">{label}</a>' for label, href in p["related"])
 
@@ -370,14 +357,9 @@ def make_landing(p):
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq">
+  <!-- ============ RELATED LINKS ============ -->
+  <section class="section" id="related">
     <div class="container">
-      <h2 class="section-title reveal">Frequently Asked Questions</h2>
-      <p class="section-sub reveal">{p['faq_sub']}</p>
-      <div class="faq-list reveal">
-{faq_html}
-      </div>
       <div class="related-links">
           <span class="btn btn-outline-navy" style="pointer-events:none;">Related:</span>
 {related}
@@ -404,7 +386,7 @@ def make_landing(p):
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=39"></script>
+  <script src="assets/js/main.js?v=40"></script>
 </body>
 </html>
 """
@@ -448,17 +430,6 @@ PAGES = [
       "Bookings are taken 7 days a week, and same-day or weekend moves are often possible depending on crew availability. Telling us the number of rooms, your floor and whether there is an elevator is all we need to size the crew and give you an accurate fixed price.",
       "Tell us about awkward items when you book — glass dining tables, large artworks, oversized wardrobes — and the crew arrives with the right protection and a plan for them. If something needs special handling, it is far easier to solve before moving day than during it.",
     ],
-    faq=[
-      ("How far in advance should I book my house move?",
-       "As early as you can — month-ends and weekends are the busiest slots. [CONFIRM MINIMUM NOTICE PERIOD AND SAME-DAY AVAILABILITY.]"),
-      ("Do you dismantle and reassemble furniture?",
-       "Yes. Beds, wardrobes, dining tables and cots are dismantled before loading and reassembled in your new home. [CONFIRM WHETHER THIS IS INCLUDED IN THE PRICE OR BILLED AS AN ADD-ON.]"),
-      ("Is my move insured?",
-       "Every move is handled by trained crews with protective wrapping. [INSURANCE COVERAGE DETAILS — confirm with the owner what coverage applies before publishing.]"),
-      ("How much does house shifting cost?",
-       "It depends on the size of your home, the distance, the floor and access. You always get a fixed quote in writing before moving day."),
-    ],
-    faq_sub="Common questions about moving home with us.",
     related=[("Packing Services", "packing-services.html"), ("Villa &amp; Apartment Moves", "villa-moves.html"),
              ("Office Shifting", "office-shifting.html"), ("Movers in Dubai", "movers-dubai.html"),
              ("Movers in Sharjah", "movers-sharjah.html")],
@@ -489,17 +460,6 @@ PAGES = [
       "The easiest way to price a villa or apartment move is a quick WhatsApp message: number of bedrooms, floor, elevator yes/no and your target date. [CONFIRM TYPICAL MOVE DURATION FOR A VILLA AND FOR AN APARTMENT.]",
       "Moving with children or pets? Planning the day around nap times, school runs and vet appointments makes everything calmer — tell us your ideal window and we will build the schedule around it. [CONFIRM FLEXIBILITY OF TIME WINDOWS ON MOVE DAY.]",
     ],
-    faq=[
-      ("How long does a villa move take?",
-       "It depends on the size of the villa and the access. Larger villas are staffed so the move finishes in one day wherever possible. [CONFIRM TYPICAL DURATIONS BY VILLA SIZE.]"),
-      ("Can you move patio and garden furniture?",
-       "Yes — outdoor sets, swing sets and shed contents are dismantled where needed and loaded with the rest of the move."),
-      ("Do you protect floors and walls during the move?",
-       "Corners, railings and high-traffic areas are protected on request — tell us about delicate flooring or fresh paint when you book."),
-      ("Can you move on weekends?",
-       "Weekend moves are available. [CONFIRM WEEKEND AVAILABILITY AND ANY WEEKEND PRICING DIFFERENCE.]"),
-    ],
-    faq_sub="Common questions about villa and apartment moves.",
     related=[("House Shifting", "house-shifting.html"), ("Packing Services", "packing-services.html"),
              ("Handyman Services", "handyman-services.html"), ("Movers in Abu Dhabi", "movers-abu-dhabi.html")],
   ),
@@ -529,17 +489,6 @@ PAGES = [
       "If your new building requires move permits, service-lift bookings or NOCs, it is worth arranging these early with building management — we will work to whatever rules they set. [CONFIRM WHETHER A MOVE COORDINATOR IS ASSIGNED TO EACH OFFICE RELOCATION.]",
       "For growing teams, a phased move works well — one department or floor first, then the rest once the new space is proven. It adds a little planning but removes almost all of the risk. [CONFIRM WHETHER PHASED OFFICE MOVES ARE OFFERED AND HOW THEY ARE PRICED.]",
     ],
-    faq=[
-      ("Can you move our office over a weekend?",
-       "Yes — weekend and after-hours moves are the norm for offices, so there is no lost working time. [CONFIRM WEEKEND TERMS AND NOTICE PERIOD.]"),
-      ("How do you handle IT equipment?",
-       "Computers, monitors and printers are wrapped individually, packed in boxes and labelled by desk or user. Servers and network racks should be shut down by your IT team first. [CONFIRM ANY ADDITIONAL IT HANDLING OFFERED.]"),
-      ("How much notice do you need for an office move?",
-       "Larger offices need more planning time than homes. [CONFIRM TYPICAL NOTICE PERIOD BY OFFICE SIZE.]"),
-      ("Do you assign a move coordinator?",
-       "[CONFIRM WHETHER A DEDICATED COORDINATOR IS ASSIGNED TO EACH OFFICE RELOCATION.]"),
-    ],
-    faq_sub="Common questions about moving offices.",
     related=[("House Shifting", "house-shifting.html"), ("Packing Services", "packing-services.html"),
              ("Movers in Dubai", "movers-dubai.html"), ("Movers in Abu Dhabi", "movers-abu-dhabi.html")],
   ),
@@ -569,17 +518,6 @@ PAGES = [
       "Boxes are labelled by room and contents, which makes both loading and unloading faster — and unpacking at the other end far less painful. For international shipments, ask us about export-grade wrapping. [CONFIRM IF EXPORT PACKING IS OFFERED.]",
       "Not sure how much packing you need? A quick call usually settles it — a common split is personal items and clothes packed by you, with kitchens, glassware and furniture wrapping handled by our crew.",
     ],
-    faq=[
-      ("What packing materials do you use?",
-       "Double-walled boxes, bubble wrap, packing paper, stretch film, tape and wardrobe cartons — delivered with the crew."),
-      ("Can you pack only my fragile items?",
-       "Yes — fragile-only packing covers glassware, crockery, artwork, mirrors and electronics with extra wrapping."),
-      ("Can I buy packing materials without a move?",
-       "Yes. Boxes, bubble wrap, tape and wardrobe cartons can be delivered to your door — there is no minimum order."),
-      ("Is packing included in my moving quote?",
-       "[CONFIRM WHETHER PACKING IS INCLUDED IN THE STANDARD MOVE PRICE OR QUOTED AS AN ADD-ON.]"),
-    ],
-    faq_sub="Common questions about our packing services.",
     related=[("House Shifting", "house-shifting.html"), ("Villa &amp; Apartment Moves", "villa-moves.html"),
              ("Handyman Services", "handyman-services.html"), ("Movers in Sharjah", "movers-sharjah.html")],
   ),
@@ -609,17 +547,6 @@ PAGES = [
       "Handyman work is charged by the job or by the visit — you will know which before we start. [CONFIRM HOW HANDYMAN WORK IS CHARGED — e.g. VISIT RATE OR PER-JOB PRICING, AND STARTING PRICE.]",
       "Handyman visits are available for homes, apartments and offices, on their own or alongside any of our moving services. If your job needs two pairs of hands — mounting a large TV or assembling a big wardrobe — say so when booking and we will send two.",
     ],
-    faq=[
-      ("What jobs can a handyman do?",
-       "Furniture assembly, TV mounting, curtains, shelves, door handles, picture hanging and minor repairs — see the list above."),
-      ("Can I book a handyman without a move?",
-       "Yes — handyman visits are standalone services. [CONFIRM STANDALONE BOOKING TERMS AND MINIMUM CHARGE.]"),
-      ("Do you bring tools and materials?",
-       "Tools yes — drills, drivers, levels and standard fixings. Specialist parts are quoted before buying. [CONFIRM PARTS BILLING POLICY.]"),
-      ("How is handyman work charged?",
-       "[CONFIRM PRICING STRUCTURE — VISIT RATE OR PER-JOB, AND THE STARTING PRICE.]"),
-    ],
-    faq_sub="Common questions about our handyman services.",
     related=[("House Shifting", "house-shifting.html"), ("Packing Services", "packing-services.html"),
              ("Movers in Al Ain", "movers-al-ain.html"), ("Movers in Dubai", "movers-dubai.html")],
   ),
@@ -650,17 +577,6 @@ PAGES = [
       "To get a quote fast, send the number of rooms, your floor, whether there is an elevator and your moving date on WhatsApp — you will get a fixed price back quickly, with no obligation.",
       "Dubai traffic shapes every move day. We plan pick-up and travel times around peak hours, and we confirm the arrival window in advance so you are not waiting blind. [CONFIRM HOW ARRIVAL WINDOWS ARE COMMUNICATED ON MOVE DAY.]",
     ],
-    faq=[
-      ("Do you move apartments in high-rise buildings?",
-       "Yes — service-elevator rules and booking windows are part of daily life for our Dubai crews. Tell us your building's requirements when you book."),
-      ("Do I need a moving permit from my building?",
-       "Many Dubai buildings require a move-out or move-in permit or NOC, and some take a refundable deposit for lift protection. Check with your building management. [CONFIRM WHETHER THE COMPANY ASSISTS WITH THIS PROCESS.]"),
-      ("How fast can I get a quote for a Dubai move?",
-       "Send the number of rooms, floor, elevator and date on WhatsApp or by phone — quotes are fixed and sent back quickly."),
-      ("Can you move me from Dubai to another emirate?",
-       "Yes — inter-emirate moves to Abu Dhabi, Sharjah, Al Ain, RAK, Fujairah and Ruwais are handled end to end by the same crew."),
-    ],
-    faq_sub="Common questions about moving in Dubai.",
     related=[("House Shifting", "house-shifting.html"), ("Office Shifting", "office-shifting.html"),
              ("Villa &amp; Apartment Moves", "villa-moves.html"), ("Movers in Abu Dhabi", "movers-abu-dhabi.html"),
              ("Movers in Sharjah", "movers-sharjah.html")],
@@ -691,17 +607,6 @@ PAGES = [
       "Villa communities often have their own move rules — gates, access times and permitted vehicle sizes — and we plan around them. [CONFIRM TYPICAL NOTICE PERIOD FOR ABU DHABI MOVES AND ANY VILLA COMMUNITY REQUIREMENTS THE CREW HANDLES.]",
       "Single-item deliveries, furniture deliveries and small loads are also part of our Abu Dhabi work, and can often be combined with other jobs to keep the price sensible. [CONFIRM WHETHER SMALL-LOAD OR SINGLE-ITEM MOVES ARE OFFERED.]",
     ],
-    faq=[
-      ("Do you move villas in Abu Dhabi?",
-       "Yes — villa moves include dismantling and reassembly, garden and outdoor furniture, and a crew sized to finish in a day wherever possible."),
-      ("How much notice do you need?",
-       "[CONFIRM TYPICAL NOTICE PERIOD FOR ABU DHABI MOVES — AND WHETHER SAME-DAY MOVES ARE POSSIBLE.]"),
-      ("Can you move me from Abu Dhabi to Dubai or another emirate?",
-       "Yes — the same crew loads, drives and unloads, so nothing changes hands between pick-up and placement."),
-      ("Is packing included in the price?",
-       "[CONFIRM WHETHER PACKING IS INCLUDED IN THE STANDARD ABU DHABI QUOTE OR BILLED AS AN ADD-ON.]"),
-    ],
-    faq_sub="Common questions about moving in Abu Dhabi.",
     related=[("House Shifting", "house-shifting.html"), ("Villa &amp; Apartment Moves", "villa-moves.html"),
              ("Movers in Al Ain", "movers-al-ain.html"), ("Movers in Dubai", "movers-dubai.html")],
   ),
@@ -731,17 +636,6 @@ PAGES = [
       "If your building requires a move-out permit or service-lift booking, arrange it with building management early — we work to whatever rules they set. [CONFIRM WEEKEND AVAILABILITY AND ANY PRICE DIFFERENCE FOR SHARJAH MOVES.]",
       "Because so many of our customers move between Sharjah and Dubai, that route runs daily — which also means flexible pick-up times when your new building enforces a strict move-in window. [CONFIRM TIME-WINDOW FLEXIBILITY ON THE SHARJAH TO DUBAI ROUTE.]",
     ],
-    faq=[
-      ("Can you move me from Sharjah to Dubai?",
-       "Yes — Sharjah to Dubai is one of our most common routes, handled end to end by the same crew."),
-      ("Do you handle apartments without elevators?",
-       "Yes — walk-up buildings and stairs are routine. Tell us the floor so the crew and quote are sized correctly."),
-      ("Are weekend moves available in Sharjah?",
-       "[CONFIRM WEEKEND AVAILABILITY AND ANY WEEKEND PRICING DIFFERENCE.]"),
-      ("Can you deliver packing materials in Sharjah?",
-       "Yes — boxes, bubble wrap, tape and wardrobe cartons can be delivered, with no minimum order."),
-    ],
-    faq_sub="Common questions about moving in Sharjah.",
     related=[("House Shifting", "house-shifting.html"), ("Packing Services", "packing-services.html"),
              ("Movers in Dubai", "movers-dubai.html"), ("Movers in Abu Dhabi", "movers-abu-dhabi.html")],
   ),
@@ -771,17 +665,6 @@ PAGES = [
       "Garden homes often mean outdoor furniture, sheds and swing sets — all of which can travel with the main move. [CONFIRM TYPICAL NOTICE PERIOD FOR AL AIN MOVES AND SAME-DAY AVAILABILITY.]",
       "Al Ain moves often start early, with the drive to Abu Dhabi or Dubai best done before the heat builds. If you need the truck and crew at the other end by a certain time, tell us and we will plan the whole day backwards from it.",
     ],
-    faq=[
-      ("Do you move villas with gardens in Al Ain?",
-       "Yes — patio sets, swing sets and shed contents are dismantled where needed and moved with the main load."),
-      ("Can you move me from Al Ain to Abu Dhabi or Dubai?",
-       "Yes — inter-city moves are a regular part of our Al Ain work, handled end to end by one crew."),
-      ("Do you deliver packing materials in Al Ain?",
-       "Yes — boxes, bubble wrap, tape and wardrobe cartons can be delivered, with no minimum order."),
-      ("How much notice do you need for an Al Ain move?",
-       "[CONFIRM TYPICAL NOTICE PERIOD — AND WHETHER SAME-DAY MOVES ARE POSSIBLE.]"),
-    ],
-    faq_sub="Common questions about moving in Al Ain.",
     related=[("House Shifting", "house-shifting.html"), ("Villa &amp; Apartment Moves", "villa-moves.html"),
              ("Movers in Abu Dhabi", "movers-abu-dhabi.html")],
   ),
@@ -859,7 +742,7 @@ privacy_html = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=39"></script>
+  <script src="assets/js/main.js?v=40"></script>
 </body>
 </html>
 """
@@ -914,7 +797,7 @@ html_404 = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=39"></script>
+  <script src="assets/js/main.js?v=40"></script>
 </body>
 </html>
 """

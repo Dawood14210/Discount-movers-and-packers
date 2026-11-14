@@ -17,27 +17,25 @@ Every placeholder used across the site, with where it appears. Search for the to
 |---|---|
 | `[TRADE LICENCE NO.]` | `about.html` trust section |
 | `[OFFICE ADDRESS]` | `about.html` trust section, `privacy.html` |
-| `[INSURANCE COVERAGE DETAILS — …]` | `house-shifting.html` FAQ, `about.html` trust section |
-| `[CONFIRM WHETHER PACKING MATERIALS ARE INCLUDED OR BILLED SEPARATELY]` | `packing-services.html` |
-| `[CONFIRM WHETHER THE CREW HELPS ARRANGE PARKING/PERMITS]` | `movers-dubai.html` |
-| `[CONFIRM MINIMUM NOTICE PERIOD …]` / `[CONFIRM TYPICAL NOTICE PERIOD …]` | `house-shifting.html`, `movers-abu-dhabi.html`, `movers-al-ain.html`, `office-shifting.html` |
-| `[CONFIRM WEEKEND AVAILABILITY …]` | `villa-moves.html`, `movers-sharjah.html` |
-| `[CONFIRM WHETHER … INCLUDED IN THE PRICE OR BILLED …]` | `house-shifting.html`, `handyman-services.html` (several) |
-| `[CONFIRM STANDALONE BOOKING TERMS …]` | `handyman-services.html` |
-| `[CONFIRM MOVE COORDINATOR …]` | `office-shifting.html` |
-| `[CONFIRM WHETHER PHASED OFFICE MOVES …]` | `office-shifting.html` |
-| `[CONFIRM CRATE RENTAL / CRATES LEFT ON SITE …]` | `office-shifting.html` |
-| `[CONFIRM TYPICAL MOVE DURATION …]` | `villa-moves.html` |
-| `[CONFIRM FLEXIBILITY OF TIME WINDOWS …]` | `villa-moves.html`, `movers-dubai.html`, `movers-sharjah.html` |
-| `[CONFIRM IF EXPORT PACKING IS OFFERED]` | `packing-services.html` |
-| `[CONFIRM WHETHER A PACKING INVENTORY IS PROVIDED …]` | `packing-services.html` |
-| `[CONFIRM PARTS BILLING POLICY]` / parts & fixings | `handyman-services.html` |
-| `[CONFIRM HOW HANDYMAN WORK IS CHARGED …]` | `handyman-services.html` |
-| `[CONFIRM COMBO PRICING FOR MOVING DAY PLUS HANDYMAN]` | `handyman-services.html` |
-| `[CONFIRM WHETHER SMALL-LOAD / SINGLE-ITEM MOVES …]` | `movers-abu-dhabi.html`, `movers-sharjah.html` |
-| `[CONFIRM HOW ARRIVAL WINDOWS ARE COMMUNICATED …]` | `movers-dubai.html` |
-| `[CONFIRM VILLA COMMUNITY REQUIREMENTS …]` | `movers-abu-dhabi.html` |
-| `[CONFIRM TIME-WINDOW FLEXIBILITY …]` | `movers-sharjah.html` |
+| `[INSURANCE COVERAGE DETAILS — …]` | `about.html` trust section |
+| `[CONFIRM HOW HANDYMAN WORK IS CHARGED …]` | `handyman-services.html` (body copy) |
+| `[CONFIRM WHETHER PARTS AND FIXINGS ARE INCLUDED …]` | `handyman-services.html` (body copy) |
+| `[CONFIRM COMBO PRICING FOR MOVING DAY PLUS HANDYMAN]` | `handyman-services.html` (body copy) |
+| `[CONFIRM TYPICAL NOTICE PERIOD FOR ABU DHABI MOVES AND ANY VILLA COMMUNITY REQUIREMENTS …]` | `movers-abu-dhabi.html` (body copy) |
+| `[CONFIRM WHETHER SMALL-LOAD OR SINGLE-ITEM MOVES …]` | `movers-abu-dhabi.html` (body copy) |
+| `[CONFIRM TYPICAL NOTICE PERIOD FOR AL AIN MOVES AND SAME-DAY AVAILABILITY]` | `movers-al-ain.html` (body copy) |
+| `[CONFIRM HOW ARRIVAL WINDOWS ARE COMMUNICATED …]` | `movers-dubai.html` (body copy) |
+| `[CONFIRM WHETHER THE CREW HELPS ARRANGE PARKING/PERMITS]` | `movers-dubai.html` (body copy) |
+| `[CONFIRM TIME-WINDOW FLEXIBILITY ON THE SHARJAH TO DUBAI ROUTE]` | `movers-sharjah.html` (body copy) |
+| `[CONFIRM WEEKEND AVAILABILITY AND ANY PRICE DIFFERENCE FOR SHARJAH MOVES]` | `movers-sharjah.html` (body copy) |
+| `[CONFIRM WHETHER A MOVE COORDINATOR IS ASSIGNED …]` | `office-shifting.html` (body copy) |
+| `[CONFIRM WHETHER PHASED OFFICE MOVES …]` | `office-shifting.html` (body copy) |
+| `[CONFIRM WHETHER CRATES CAN BE LEFT ON SITE …]` | `office-shifting.html` (body copy) |
+| `[CONFIRM WHETHER MATERIALS ARE INCLUDED IN A PACKING QUOTE …]` | `packing-services.html` (body copy) |
+| `[CONFIRM IF EXPORT PACKING IS OFFERED]` | `packing-services.html` (body copy) |
+| `[CONFIRM WHETHER A PACKING INVENTORY IS PROVIDED …]` | `packing-services.html` (body copy) |
+| `[CONFIRM TYPICAL MOVE DURATION FOR A VILLA AND FOR AN APARTMENT]` | `villa-moves.html` (body copy) |
+| `[CONFIRM FLEXIBILITY OF TIME WINDOWS ON MOVE DAY]` | `villa-moves.html` (body copy) |
 | `[CONFIRM ANALYTICS CONFIGURATION …]` | `privacy.html` |
 | `[CONFIRM RETENTION PERIOD …]` | `privacy.html` |
 | `[DATE]` (last updated) | `privacy.html` |
