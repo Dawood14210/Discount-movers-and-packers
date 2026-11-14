@@ -59,18 +59,11 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Floating pill scrollbar: transparent track (no hard-edged strip), navy
-   capsule inset from the viewport edge on all sides */
-html { scrollbar-width: thin; scrollbar-color: #1B3C89 transparent; }
-::-webkit-scrollbar { width: 14px; height: 14px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background-color: #1B3C89;
-  border-radius: 999px;
-  border: 3px solid transparent; /* inset on every side, incl. the screen edge */
-  background-clip: padding-box;  /* paint only inside the border → capsule */
-}
-::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+/* Scrollbar fully hidden — the page still scrolls, there is just no visible bar.
+   Firefox: scrollbar-width: none · Chromium/Safari: ::-webkit-scrollbar display:none
+   · legacy Edge: -ms-overflow-style: none. */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 html { scroll-behavior: smooth; }
 
@@ -772,17 +765,30 @@ summary:focus-visible {
 /* ============================================================
    FLOATING ACTION BUTTONS
    ============================================================ */
-.float-actions { position: fixed; right: 0; top: 55%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0; /* no dead zone between buttons */ }
+.float-actions { position: fixed; right: 0; top: 55%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; align-items: flex-end; /* each button keeps its own width — no stretching to the widest sibling */ gap: 6px; /* small visual separation between buttons */ }
 .float-btn {
+  position: relative; /* anchor for the ::after hover bridge */
   display: flex;
   align-items: center;
+  width: auto;
   gap: 0;
   color: var(--white);
   border-radius: 6px 0 0 6px;
   padding: 12px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
   transition: padding 0.3s, background 0.3s;
-  overflow: hidden;
+  /* overflow:hidden removed: it would clip the hover bridge below. The label
+     span carries its own overflow:hidden, so collapsing text stays clipped. */
+}
+
+/* Invisible hover bridge: fills the 6px gap so the pointer never "falls
+   through" between buttons (the label would collapse and reopen). */
+.float-btn::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -6px; /* same value as the gap */
+  height: 6px;
 }
 .float-btn span {
   max-width: 0;
@@ -795,8 +801,7 @@ summary:focus-visible {
   overflow: hidden;
 }
 /* Expand ONE label at a time — only the button being hovered (or focused).
-   The buttons touch (gap: 0), so moving between them hands the expansion
-   over directly, with no dead zone flicker. */
+   The 6px gap between buttons is covered by the ::after hover bridge. */
 .float-btn:hover span, .float-btn:focus-visible span, .float-btn:focus-within span {
   max-width: 140px;
   opacity: 1;

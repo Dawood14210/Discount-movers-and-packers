@@ -30,7 +30,7 @@ SKEL_STYLE = """  <style>
 
 SKELETON = """  <!-- Loading screen — animated truck preloader, removed by main.js once loaded -->
   <div class="skeleton" id="skeleton" aria-hidden="true">
-    <img src="assets/img/preloader.svg?v=34" alt="" width="196" height="122" decode="async">
+    <img src="assets/img/preloader.svg?v=37" alt="" width="196" height="122" decode="async">
   </div>
   <script>/* Loading screen: the white cover is up from the first paint; the truck itself
               fades in ONLY if the page is still loading after 700ms (fast loads just
@@ -60,7 +60,7 @@ TOPBAR = """  <!-- ============ TOP BAR ============ -->
 HEADER = """  <!-- ============ HEADER ============ -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=34" alt="Discount Movers &amp; Packers" width="474" height="112"></a>
+      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=37" alt="Discount Movers &amp; Packers" width="474" height="112"></a>
       <nav class="nav-inline" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -157,7 +157,7 @@ FOOTER = """  <!-- ============ FOOTER ============ -->
     <div class="footer-main">
       <div class="container">
         <div class="footer-brand">
-          <img src="assets/img/logo-footer.svg?v=34" alt="Discount Movers &amp; Packers" width="474" height="112">
+          <img src="assets/img/logo-footer.svg?v=37" alt="Discount Movers &amp; Packers" width="474" height="112">
           <p>We help you move. Discount Movers &amp; Packers is your trusted UAE partner for professional packing, shifting and handyman services — reliable crews, careful handling and affordable fixed prices across all seven emirates.</p>
         </div>
         <div>
@@ -258,11 +258,11 @@ def head_block(title, desc, path, robots="index,follow", extra_jsonld=""):
   <meta name="theme-color" content="#1B3C89">
   <!-- TODO(owner): replace with the real Search Console verification code -->
   <meta name="google-site-verification" content="[GOOGLE-SITE-VERIFICATION-CODE]">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=34">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=37">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=34">
-  <link rel="stylesheet" href="assets/css/style.css?v=34">
+  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=37">
+  <link rel="stylesheet" href="assets/css/style.css?v=37">
 {GTM_HEAD}
 {extra_jsonld}"""
 
@@ -285,8 +285,8 @@ def faq_schema(faq):
 
 def picture(img, alt, w, h):
     return f"""            <picture>
-              <source type="image/webp" srcset="assets/img/{img}.webp?v=34">
-              <img src="assets/img/{img}.jpg?v=34" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+              <source type="image/webp" srcset="assets/img/{img}.webp?v=37">
+              <img src="assets/img/{img}.jpg?v=37" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
             </picture>"""
 
 
@@ -404,7 +404,7 @@ def make_landing(p):
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=34"></script>
+  <script src="assets/js/main.js?v=37"></script>
 </body>
 </html>
 """
@@ -859,7 +859,7 @@ privacy_html = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=34"></script>
+  <script src="assets/js/main.js?v=37"></script>
 </body>
 </html>
 """
@@ -914,7 +914,7 @@ html_404 = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=34"></script>
+  <script src="assets/js/main.js?v=37"></script>
 </body>
 </html>
 """
