@@ -621,34 +621,6 @@ summary:focus-visible {
 .step-card p { font-size: 13.5px; line-height: 22px; }
 
 /* ============================================================
-   FAQ (native <details>)
-   ============================================================ */
-.faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
-.faq-list details { background: var(--white); border: 1px solid #E5E5E5; border-radius: 6px; padding: 0 18px; }
-.faq-list summary {
-  cursor: pointer;
-  padding: 16px 36px 16px 0;
-  font-weight: 600;
-  font-size: 14.5px;
-  color: var(--primary);
-  position: relative;
-  list-style: none;
-}
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after {
-  content: "+";
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--accent);
-}
-.faq-list details[open] summary::after { content: "–"; }
-.faq-list details .faq-a { padding: 0 0 16px; font-size: 13.5px; line-height: 23px; color: var(--text); }
-
-/* ============================================================
    TRUST (about page)
    ============================================================ */
 .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
