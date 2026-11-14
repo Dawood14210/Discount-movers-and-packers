@@ -13,13 +13,27 @@
   var skeleton = document.getElementById("skeleton");
   if (skeleton) {
     var skeletonGone = false;
+    var SKELETON_MIN_MS = 900; /* once VISIBLE, show the truck at least this long */
     var hideSkeleton = function () {
       if (skeletonGone) return;
-      skeletonGone = true;
-      skeleton.classList.add("skeleton-done");
-      setTimeout(function () {
+      if (!skeleton.classList.contains("skeleton-show")) {
+        /* fast load — the loading screen never appeared; drop it silently */
+        skeletonGone = true;
         if (skeleton.parentNode) skeleton.parentNode.removeChild(skeleton);
-      }, 400);
+        return;
+      }
+      /* slow load — it is visible: slide it up, but honour the minimum run
+         time counted from when it actually appeared (data-shown). */
+      var shownAt = parseInt(skeleton.getAttribute("data-shown"), 10) || Date.now();
+      var wait = Math.max(0, SKELETON_MIN_MS - (Date.now() - shownAt));
+      setTimeout(function () {
+        if (skeletonGone) return;
+        skeletonGone = true;
+        skeleton.classList.add("skeleton-done"); /* slides the window up */
+        setTimeout(function () {
+          if (skeleton.parentNode) skeleton.parentNode.removeChild(skeleton);
+        }, 600);
+      }, wait);
     };
     if (document.readyState === "complete") hideSkeleton();
     else window.addEventListener("load", hideSkeleton);

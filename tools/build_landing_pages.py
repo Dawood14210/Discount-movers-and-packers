@@ -15,58 +15,26 @@ GTM_NOSCRIPT = """  <!-- Google Tag Manager (noscript) -->
   <!-- End Google Tag Manager (noscript) -->"""
 
 SKEL_STYLE = """  <style>
-    /* Skeleton loading screen — inline so it paints before the stylesheet arrives.
-       Only shown when JS is enabled (html.js); main.js removes it once loaded. */
-    .skeleton{position:fixed;inset:0;z-index:9999;background:#F7F7F7;display:none;flex-direction:column}
-    html.js .skeleton{display:flex}
-    .skeleton.skeleton-done{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
-    .sk-top{height:46px;background:#1B3C89}
-    .sk-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(15px,4vw,40px);background:#FFF;box-shadow:0 1px 0 rgba(0,0,0,.05)}
-    .sk-nav{display:flex;align-items:center;gap:16px}
-    .sk-menu{display:none;width:92px;height:38px}
-    .sk-hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;max-width:560px;margin:0 auto;padding:0 24px}
-    .sk{background:linear-gradient(90deg,#E7EAEF 25%,#F3F5F8 40%,#E7EAEF 55%);background-size:300% 100%;animation:sk-shimmer 1.4s ease-in-out infinite;border-radius:6px}
-    .sk-logo{width:168px;height:38px}
-    .sk-pill{width:58px;height:12px}
-    .sk-kicker{width:190px;height:12px}
-    .sk-title{width:72%;height:34px}
-    .sk-title.short{width:44%}
-    .sk-line{width:88%;height:12px}
-    .sk-line.short{width:58%}
-    .sk-btns{display:flex;gap:12px;margin-top:10px}
-    .sk-btn{width:176px;height:46px}
-    .sk-btn.short{width:132px}
-    @keyframes sk-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
-    @media (max-width:1024px){.sk-pill{display:none}.sk-menu{display:block}}
-    @media (prefers-reduced-motion:reduce){.sk{animation:none;background:#E7EAEF}.skeleton.skeleton-done{transition:none}}
+    /* Loading screen — inline so the white overlay paints before the stylesheet
+       arrives. Only shown when JS is enabled (html.js); main.js removes it
+       once the page has loaded (after a short minimum run). The truck is assets/img/preloader.svg
+       (an <img> keeps its CSS fully isolated from the page). */
+    .skeleton{position:fixed;inset:0;z-index:9999;background:#FFFFFF;display:none;align-items:center;justify-content:center}
+    html.js .skeleton.skeleton-show{display:flex} /* added by the timer below — only on slow loads */
+    .skeleton.skeleton-done{transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.4,0,.2,1),visibility 0s linear .5s}
+    .skeleton img{width:216px;height:auto;display:block}
+    @media (prefers-reduced-motion:reduce){.skeleton.skeleton-done{transition:transform .5s cubic-bezier(.4,0,.2,1),visibility 0s linear .5s !important}/* one-shot exit — kept even under reduced motion (a frozen loader looks broken) */}
   </style>"""
 
-SKELETON = """  <!-- Skeleton loading screen — removed by main.js once the page has loaded -->
+SKELETON = """  <!-- Loading screen — animated truck preloader, removed by main.js once loaded -->
   <div class="skeleton" id="skeleton" aria-hidden="true">
-    <div class="sk-top"></div>
-    <div class="sk-head">
-      <div class="sk sk-logo"></div>
-      <div class="sk-nav">
-        <div class="sk sk-pill"></div>
-        <div class="sk sk-pill"></div>
-        <div class="sk sk-pill"></div>
-        <div class="sk sk-pill"></div>
-        <div class="sk sk-menu"></div>
-      </div>
-    </div>
-    <div class="sk-hero">
-      <div class="sk sk-kicker"></div>
-      <div class="sk sk-title"></div>
-      <div class="sk sk-title short"></div>
-      <div class="sk sk-line"></div>
-      <div class="sk sk-line short"></div>
-      <div class="sk-btns">
-        <div class="sk sk-btn"></div>
-        <div class="sk sk-btn short"></div>
-      </div>
-    </div>
+    <img src="assets/img/preloader.svg?v=27" alt="" width="196" height="122" decode="async">
   </div>
-  <script>/* skeleton failsafe: never hold the loading screen longer than 4 seconds */setTimeout(function(){var s=document.getElementById("skeleton");if(s)s.classList.add("skeleton-done")},4000)</script>"""
+  <script>/* Loading screen: appears ONLY if the page is still loading after 700ms
+              (fast loads never show it). Failsafe: never hold it past 4 seconds. */
+(function(){var s=document.getElementById("skeleton");if(!s)return;
+setTimeout(function(){if(!s.classList.contains("skeleton-done")){s.classList.add("skeleton-show");s.setAttribute("data-shown",String(Date.now()))}},700);
+setTimeout(function(){s.classList.add("skeleton-done")},4000)})()</script>"""
 
 TOPBAR = """  <!-- ============ TOP BAR ============ -->
   <div class="topbar">
@@ -89,7 +57,7 @@ TOPBAR = """  <!-- ============ TOP BAR ============ -->
 HEADER = """  <!-- ============ HEADER ============ -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=21" alt="Discount Movers &amp; Packers" width="600" height="200"></a>
+      <a href="index.html" class="logo"><img src="assets/img/logo.svg?v=27" alt="Discount Movers &amp; Packers" width="600" height="200"></a>
       <nav class="nav-inline" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -186,7 +154,7 @@ FOOTER = """  <!-- ============ FOOTER ============ -->
     <div class="footer-main">
       <div class="container">
         <div class="footer-brand">
-          <img src="assets/img/logo-footer.svg?v=21" alt="Discount Movers &amp; Packers" width="600" height="200">
+          <img src="assets/img/logo-footer.svg?v=27" alt="Discount Movers &amp; Packers" width="600" height="200">
           <p>We help you move. Discount Movers &amp; Packers is your trusted UAE partner for professional packing, shifting and handyman services — reliable crews, careful handling and affordable fixed prices across all seven emirates.</p>
         </div>
         <div>
@@ -287,11 +255,11 @@ def head_block(title, desc, path, robots="index,follow", extra_jsonld=""):
   <meta name="theme-color" content="#1B3C89">
   <!-- TODO(owner): replace with the real Search Console verification code -->
   <meta name="google-site-verification" content="[GOOGLE-SITE-VERIFICATION-CODE]">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=21">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=27">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=21">
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <link rel="preload" as="image" href="assets/img/hero-shifting.webp?v=27">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
 {GTM_HEAD}
 {extra_jsonld}"""
 
@@ -314,8 +282,8 @@ def faq_schema(faq):
 
 def picture(img, alt, w, h):
     return f"""            <picture>
-              <source type="image/webp" srcset="assets/img/{img}.webp?v=21">
-              <img src="assets/img/{img}.jpg?v=21" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+              <source type="image/webp" srcset="assets/img/{img}.webp?v=27">
+              <img src="assets/img/{img}.jpg?v=27" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
             </picture>"""
 
 
@@ -433,7 +401,7 @@ def make_landing(p):
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/main.js?v=27"></script>
 </body>
 </html>
 """
@@ -888,7 +856,7 @@ privacy_html = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/main.js?v=27"></script>
 </body>
 </html>
 """
@@ -943,7 +911,7 @@ html_404 = f"""<!DOCTYPE html>
 
 {FLOATS}
 
-  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/main.js?v=27"></script>
 </body>
 </html>
 """
