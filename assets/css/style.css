@@ -400,7 +400,7 @@ summary:focus-visible {
 }
 .pause-btn:hover { background: var(--accent); border-color: var(--accent); }
 
-/* ---------- Compact quote form in the hero (slide 1) ---------- */
+/* ---------- Compact quote form (bottom of the homepage) ---------- */
 .hero-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -437,6 +437,8 @@ summary:focus-visible {
 .hero-form select:focus { outline: none; border-color: var(--primary); }
 .hero-form .btn { width: 100%; }
 .hero-form-note { grid-column: 1 / -1; font-size: 11.5px; color: var(--text); margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+#get-quote .hero-form { margin-left: auto; margin-right: auto; }
 
 /* ============================================================
    ABOUT
@@ -554,52 +556,6 @@ summary:focus-visible {
 .commit-card svg { width: 44px; height: 44px; fill: var(--accent); margin: 0 auto 14px; }
 .commit-card h3 { font-size: 18px; font-weight: 500; color: var(--primary); margin-bottom: 10px; }
 .commit-card p { font-size: 13.5px; line-height: 22px; color: var(--text); }
-
-/* ============================================================
-   TESTIMONIALS — swipeable scroll-snap carousel
-   ============================================================ */
-.testi-wrap { position: relative; max-width: 1000px; margin: 0 auto; }
-.testi-viewport {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.testi-viewport::-webkit-scrollbar { display: none; }
-.testi-track { display: flex; gap: 20px; }
-.testi-card {
-  flex: 0 0 calc((100% - 40px) / 3);
-  scroll-snap-align: start;
-  background: var(--white);
-  border-top: 7px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 26px 24px 22px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
-}
-.testi-stars { color: #F5A623; font-size: 15px; letter-spacing: 2px; margin-bottom: 12px; }
-.testi-text { font-size: 14.5px; font-weight: 500; line-height: 1.65; color: var(--primary); margin-bottom: 16px; }
-.testi-name { font-size: 15px; font-weight: 600; color: #1A1A1A; }
-.testi-route { font-size: 13px; color: var(--accent); font-weight: 500; }
-.testi-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 22px; }
-.testi-nav {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #DDD;
-  background: var(--white);
-  color: var(--primary);
-  font-size: 18px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.3s;
-  font-family: Arial, sans-serif;
-}
-.testi-nav:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
-.testi-more { text-align: center; margin-top: 18px; font-size: 13.5px; }
-.testi-more a { color: var(--primary); font-weight: 600; text-decoration: underline; }
-.testi-more a:hover { color: var(--accent); }
 
 /* ============================================================
    STATS
@@ -768,7 +724,7 @@ summary:focus-visible {
 
 .footer-main { padding: 52px 0 34px; }
 .footer-main .container { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 38px; }
-.footer-brand img { height: 64px; width: auto; margin-bottom: 18px; background: var(--white); padding: 8px 12px; border-radius: var(--radius); }
+.footer-brand img { height: 64px; width: auto; margin-bottom: 18px; }
 .footer-brand p { line-height: 24px; color: rgba(255, 255, 255, 0.75); }
 .footer h4 { color: var(--white); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
 .footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: var(--accent); }
@@ -968,7 +924,6 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .steps-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-services .container { grid-template-columns: repeat(3, 1fr); }
   .footer-main .container { grid-template-columns: 1fr 1fr; }
-  .testi-card { flex-basis: calc((100% - 20px) / 2); }
   .about-media img { height: 420px; }
   .services-list-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -987,7 +942,6 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .flip-card { height: 240px; }
   .commitment-grid, .why-cards, .stats-grid { grid-template-columns: 1fr; }
   .steps-grid, .trust-grid { grid-template-columns: 1fr; }
-  .testi-card { flex-basis: 100%; }
   .footer-services .container { grid-template-columns: 1fr 1fr; }
   .footer-main .container { grid-template-columns: 1fr; }
   .footer-bottom .container { justify-content: center; text-align: center; }
