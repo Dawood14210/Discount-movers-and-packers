@@ -122,7 +122,7 @@ for page in PAGES:
     for pos, ad in p.imgs:
         if not ad.get("width") or not ad.get("height"):
             errors.append(f"{page}: <img> at {pos} ({ad.get('src','?')}) missing width/height")
-        if not ad.get("alt") and not ad.get("aria-hidden"):
+        if "alt" not in ad and not ad.get("aria-hidden"):
             errors.append(f"{page}: <img> at {pos} ({ad.get('src','?')}) missing alt")
 
     # JSON-LD parse check
