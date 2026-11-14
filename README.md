@@ -27,7 +27,7 @@ See **PLACEHOLDERS.md** for the full list (domain, GTM ID, GSC verification, tra
 - **Font:** Poppins — **self-hosted** (weights 400/500/600/700 in `assets/fonts/`, OFL licence included). No Google Fonts requests.
 - **Container:** 1140px
 - **Colors:** navy `#1B3C89` (primary), red `#D8232A` (accent), blue `#1565C0`, grey text `#595959` (WCAG AA), light `#F7F7F7`, WhatsApp `#0F7A6E`
-- **Components:** top bar, sticky header with inline desktop nav (≥1025px) + fullscreen overlay menu (mobile), hero slider with pause control, coverage marquee, flip service cards (hover/tap/keyboard), testimonial scroll-snap carousel with controls, stat counters, FAQ accordions (`<details>`), mega footer, floating contact buttons
+- **Components:** top bar, sticky header with inline desktop nav (≥1025px) + fullscreen overlay menu (mobile), hero slider with pause control, coverage marquee, flip service cards (hover/tap/keyboard), stat counters, FAQ accordions (`<details>`), quick-quote form at the bottom of the homepage, mega footer, floating contact buttons
 
 ## Images
 
@@ -37,7 +37,7 @@ See **PLACEHOLDERS.md** for the full list (domain, GTM ID, GSC verification, tra
 
 ## Caching / cache-busting
 
-There is no build step, so assets are referenced with a `?v=N` query string (currently **4**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=4`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
+There is no build step, so assets are referenced with a `?v=N` query string (currently **10**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=10`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
 
 ## Analytics
 

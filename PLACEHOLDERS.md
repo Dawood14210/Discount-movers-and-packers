@@ -9,9 +9,7 @@ Every placeholder used across the site, with where it appears. Search for the to
 | `[DOMAIN]` | canonical/OG/Twitter URLs in all 15 pages, JSON-LD, `robots.txt`, `sitemap.xml` | e.g. `https://discountmovers.ae` — decide www vs non-www and be consistent |
 | `GTM-XXXXXXX` | GTM snippet, all 15 pages | Real Google Tag Manager container ID (creates a GTM account/container, then replace in all pages) |
 | `[GOOGLE-SITE-VERIFICATION-CODE]` | `<meta name="google-site-verification">`, all 15 pages | From Google Search Console → verify via meta tag |
-| Google reviews link (`href="#"`) | `index.html` testimonials section | Real Google Business Profile reviews URL |
 | `https://www.facebook.com/[FACEBOOK-PAGE]` | JSON-LD `sameAs` on `index.html` | Real Facebook page URL (or delete from schema) |
-| `https://www.instagram.com/[INSTAGRAM-PAGE]` | JSON-LD `sameAs` on `index.html` | Real Instagram page URL (or delete from schema) |
 
 ## Business facts — do NOT publish invented values
 
@@ -19,11 +17,9 @@ Every placeholder used across the site, with where it appears. Search for the to
 |---|---|
 | `[TRADE LICENCE NO.]` | `about.html` trust section |
 | `[OFFICE ADDRESS]` | `about.html` trust section, `privacy.html` |
-| `[INSURANCE COVERAGE DETAILS — …]` | `index.html` FAQ, `house-shifting.html` FAQ, `about.html` trust section |
-| `[PRICE FROM AED X]` | "How Pricing Works" on `index.html` + `services.html`, `house-shifting.html` FAQ |
-| `[CONFIRM CANCELLATION POLICY — …]` | `index.html` FAQ |
-| `[CONFIRM WHETHER PACKING MATERIALS ARE INCLUDED OR BILLED SEPARATELY]` | `index.html` FAQ, `packing-services.html` |
-| `[CONFIRM WHETHER THE CREW HELPS ARRANGE PARKING/PERMITS]` | `index.html` FAQ, `movers-dubai.html` |
+| `[INSURANCE COVERAGE DETAILS — …]` | `house-shifting.html` FAQ, `about.html` trust section |
+| `[CONFIRM WHETHER PACKING MATERIALS ARE INCLUDED OR BILLED SEPARATELY]` | `packing-services.html` |
+| `[CONFIRM WHETHER THE CREW HELPS ARRANGE PARKING/PERMITS]` | `movers-dubai.html` |
 | `[CONFIRM MINIMUM NOTICE PERIOD …]` / `[CONFIRM TYPICAL NOTICE PERIOD …]` | `house-shifting.html`, `movers-abu-dhabi.html`, `movers-al-ain.html`, `office-shifting.html` |
 | `[CONFIRM WEEKEND AVAILABILITY …]` | `villa-moves.html`, `services.html` FAQ, `movers-sharjah.html` |
 | `[CONFIRM WHETHER … INCLUDED IN THE PRICE OR BILLED …]` | `house-shifting.html`, `handyman-services.html` (several) |
@@ -49,10 +45,9 @@ Every placeholder used across the site, with where it appears. Search for the to
 
 ## Content marked TODO (comments in the HTML)
 
-- **Testimonials** (`index.html`): the six quotes are template placeholders — replace with real Google reviews, and update the `data-confirmed`/TODO markers.
-- **Stats** (`index.html`, `about.html`): "12+ years / 5K+ families / 98% / 60+ team" carry `data-confirmed="false"` — confirm or change each, then set `data-confirmed="true"` (or remove the attribute).
+- **Stats** (`index.html`, `about.html`): "5K+ families / 98% / 60+ team" carry `data-confirmed="false"` — confirm or change each, then set `data-confirmed="true"` (or remove the attribute). The years stat is settled: the company was **established in 2018** (owner-confirmed, also in the JSON-LD `foundingDate`).
 - **Photos**: most images are AI-generated placeholders (`about-team`, `hero-*`, `service-*`) — swap for real team/truck/job photos when available; alts may then need updating.
-- **Social icons** (footer): only WhatsApp is live; Facebook/Instagram are removed until real profiles exist (see the TODO comment in each footer).
+- **Social icons** (footer): only WhatsApp is live; the Facebook icon is removed until a real profile exists (see the TODO comment in each footer).
 - **`og-share.jpg`**: a generated placeholder share card — replace with a designed one when available.
 
 ## After replacing
