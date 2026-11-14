@@ -21,10 +21,9 @@ Every placeholder used across the site, with where it appears. Search for the to
 | `[CONFIRM WHETHER PACKING MATERIALS ARE INCLUDED OR BILLED SEPARATELY]` | `packing-services.html` |
 | `[CONFIRM WHETHER THE CREW HELPS ARRANGE PARKING/PERMITS]` | `movers-dubai.html` |
 | `[CONFIRM MINIMUM NOTICE PERIOD …]` / `[CONFIRM TYPICAL NOTICE PERIOD …]` | `house-shifting.html`, `movers-abu-dhabi.html`, `movers-al-ain.html`, `office-shifting.html` |
-| `[CONFIRM WEEKEND AVAILABILITY …]` | `villa-moves.html`, `services.html` FAQ, `movers-sharjah.html` |
+| `[CONFIRM WEEKEND AVAILABILITY …]` | `villa-moves.html`, `movers-sharjah.html` |
 | `[CONFIRM WHETHER … INCLUDED IN THE PRICE OR BILLED …]` | `house-shifting.html`, `handyman-services.html` (several) |
-| `[CONFIRM STANDALONE BOOKING TERMS …]` | `services.html` FAQ, `handyman-services.html` |
-| `[CONFIRM TYPICAL CREW SIZES …]` | `services.html` FAQ |
+| `[CONFIRM STANDALONE BOOKING TERMS …]` | `handyman-services.html` |
 | `[CONFIRM MOVE COORDINATOR …]` | `office-shifting.html` |
 | `[CONFIRM WHETHER PHASED OFFICE MOVES …]` | `office-shifting.html` |
 | `[CONFIRM CRATE RENTAL / CRATES LEFT ON SITE …]` | `office-shifting.html` |
