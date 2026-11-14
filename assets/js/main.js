@@ -8,6 +8,28 @@
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ============================================================
+     SKELETON LOADING SCREEN — remove once the page has loaded
+     ============================================================ */
+  var skeleton = document.getElementById("skeleton");
+  if (skeleton) {
+    var skeletonGone = false;
+    var hideSkeleton = function () {
+      if (skeletonGone) return;
+      skeletonGone = true;
+      skeleton.classList.add("skeleton-done");
+      setTimeout(function () {
+        if (skeleton.parentNode) skeleton.parentNode.removeChild(skeleton);
+      }, 400);
+    };
+    if (document.readyState === "complete") hideSkeleton();
+    else window.addEventListener("load", hideSkeleton);
+    setTimeout(hideSkeleton, 2800); /* failsafe: don't wait on slow third-parties */
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) hideSkeleton(); /* restored from the back/forward cache */
+    });
+  }
+
+  /* ============================================================
      ANALYTICS — dataLayer events (works with GTM placeholder)
      ============================================================ */
   function track(eventName, params) {
