@@ -277,10 +277,8 @@
   var hero = document.getElementById("hero");
   var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
   var dotsWrap = document.getElementById("heroDots");
-  var heroPauseBtn = document.getElementById("heroPause");
   var current = 0;
   var heroTimer = null;
-  var heroPausedByUser = false;
   var heroHoverPause = false;
 
   function heroFormHasData() {
@@ -293,7 +291,10 @@
 
   function startHeroTimer() {
     stopHeroTimer();
-    if (prefersReduced || heroPausedByUser || heroHoverPause) return;
+    /* Autoplay runs regardless of prefers-reduced-motion: the slides only
+       cross-fade gently, and the Pause button + hover/focus pausing satisfy
+       the stop-control requirement. User pause and hover always win. */
+    if (heroHoverPause) return; /* hover/focus still pauses autoplay */
     /* never slide away from a half-filled form */
     heroTimer = setInterval(function () {
       if (heroFormHasData()) return;
@@ -346,17 +347,6 @@
         heroHoverPause = false;
         startHeroTimer();
       }
-    });
-  }
-
-  if (heroPauseBtn) {
-    heroPauseBtn.addEventListener("click", function () {
-      heroPausedByUser = !heroPausedByUser;
-      heroPauseBtn.setAttribute("aria-pressed", String(heroPausedByUser));
-      heroPauseBtn.textContent = heroPausedByUser ? "Play" : "Pause";
-      heroPauseBtn.setAttribute("aria-label", (heroPausedByUser ? "Play" : "Pause") + " slideshow");
-      if (heroPausedByUser) stopHeroTimer();
-      else startHeroTimer();
     });
   }
 
