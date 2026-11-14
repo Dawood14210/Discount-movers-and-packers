@@ -261,6 +261,7 @@ summary:focus-visible {
   text-transform: uppercase;
   letter-spacing: 2px;
   position: relative;
+  display: inline-block; /* so the ::after underline spans exactly the word */
 }
 .nav-list a:hover { color: var(--accent); }
 .nav-list a::after {
@@ -272,7 +273,7 @@ summary:focus-visible {
   margin: 6px auto 0;
   transition: width 0.3s;
 }
-.nav-list a:hover::after { width: 60px; }
+.nav-list a:hover::after { width: 100%; } /* full length of the word */
 .nav-contact { margin-top: 34px; text-align: center; color: var(--white); font-size: 14px; }
 .nav-contact a { color: var(--white); font-weight: 600; letter-spacing: 1px; }
 .nav-contact a:hover { color: var(--accent); }
