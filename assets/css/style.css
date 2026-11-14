@@ -185,8 +185,8 @@ summary:focus-visible {
   transition: box-shadow 0.3s;
 }
 .header.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
-.header .container { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 20px; }
-.logo img { height: 58px; width: auto; }
+.header .container { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 20px; }
+.logo img { height: 52px; width: auto; }
 .logo { display: inline-flex; align-items: center; }
 
 /* Inline primary navigation — shown at 1025px and wider */
@@ -772,7 +772,7 @@ summary:focus-visible {
 /* ============================================================
    FLOATING ACTION BUTTONS
    ============================================================ */
-.float-actions { position: fixed; right: 0; top: 55%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 8px; }
+.float-actions { position: fixed; right: 0; top: 55%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0; /* no dead zone between buttons */ }
 .float-btn {
   display: flex;
   align-items: center;
@@ -791,14 +791,18 @@ summary:focus-visible {
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  transition: max-width 0.35s, opacity 0.3s, margin 0.3s;
+  transition: max-width 0.12s ease, opacity 0.12s ease, margin 0.12s ease; /* collapse fast */
   overflow: hidden;
 }
-/* Expand as a group: hovering (or tabbing) anywhere on the rail opens all
-   labels, and they stay open while moving between buttons — no collapse/
-   re-expand flicker when crossing the gaps between buttons. */
-.float-actions:hover .float-btn span,
-.float-actions:focus-within .float-btn span { max-width: 140px; opacity: 1; margin-left: 9px; }
+/* Expand ONE label at a time — only the button being hovered (or focused).
+   The buttons touch (gap: 0), so moving between them hands the expansion
+   over directly, with no dead zone flicker. */
+.float-btn:hover span, .float-btn:focus-visible span, .float-btn:focus-within span {
+  max-width: 140px;
+  opacity: 1;
+  margin-left: 9px;
+  transition: max-width 0.25s ease 0.06s, opacity 0.2s ease 0.06s, margin 0.25s ease 0.06s; /* open smoothly, after a beat */
+}
 .float-btn svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
 .float-btn.contact { background: var(--primary); }
 .float-btn.whatsapp { background: var(--whatsapp); color: #075E54; } /* official green + white glyph; dark-teal hover label stays readable */
@@ -972,7 +976,7 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .form-row { grid-template-columns: 1fr; }
   .services-list-grid { grid-template-columns: 1fr; }
   .float-actions { top: auto; bottom: 16px; transform: none; }
-  .logo img { height: 48px; }
+  .logo img { height: 44px; }
   .section { padding: 48px 0; }
   .hero-arrows { display: none; }
   .hero-form { grid-template-columns: 1fr; }

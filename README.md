@@ -37,7 +37,7 @@ See **PLACEHOLDERS.md** for the full list (domain, GTM ID, GSC verification, tra
 
 ## Caching / cache-busting
 
-There is no build step, so assets are referenced with a `?v=N` query string (currently **30**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=30`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
+There is no build step, so assets are referenced with a `?v=N` query string (currently **34**). Whenever you edit `style.css`, `main.js` or an image, bump the number in every page (find & replace `?v=34`). If you later add a build step, switch to content-hashed filenames and drop the query strings.
 
 ## Analytics
 
@@ -47,8 +47,8 @@ There is no build step, so assets are referenced with a `?v=N` query string (cur
 ## Run locally
 
 ```bash
-python3 -m http.server 8080
-# open http://localhost:8080
+python3 tools/preview_server.py 8080
+# open http://localhost:8080  (sends no-cache headers, so edits always show)
 ```
 
 ## Tools
