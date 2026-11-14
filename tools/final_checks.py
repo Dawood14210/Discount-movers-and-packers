@@ -150,7 +150,8 @@ for page, ref in refs:
     path = ref.split("?")[0].split("#")[0]
     if not path:
         continue
-    if not os.path.exists(path):
+    # root-absolute refs (404.html) resolve against the site root = repo root
+    if not os.path.exists(path) and not os.path.exists(path.lstrip("/")):
         errors.append(f"BROKEN REF: {page} -> {ref}")
         broken += 1
     if path.endswith((".webp", ".jpg", ".png", ".woff2", ".svg", ".ico")) and path not in [
@@ -162,6 +163,7 @@ anchor_targets = set()
 for page, ref in refs:
     if "#" in ref:
         target_page, frag = (ref.split("#")[0], ref.split("#")[1]) if "#" in ref and ref.split("#")[0] else (page, ref.split("#")[1])
+        target_page = target_page.lstrip("/")  # root-absolute links (404.html)
         if target_page.endswith(".html"):
             anchor_targets.add((target_page, frag))
 for tp, frag in sorted(anchor_targets):

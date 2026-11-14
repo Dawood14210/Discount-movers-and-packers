@@ -947,7 +947,18 @@ html_404 = f"""<!DOCTYPE html>
 </body>
 </html>
 """
+def absolutize(html):
+    """Root-absolute every internal URL. Static hosts (Vercel, GitHub Pages)
+    serve 404.html at ANY path depth (/foo, /foo/bar/…), where relative
+    assets/links would resolve against the wrong directory and the page
+    would render unstyled. Only the 404 page needs this; every other page
+    is always served at its true path."""
+    html = html.replace('href="index.html"', 'href="/"')
+    html = re.sub(r'(href|src)="assets/', r'\1="/assets/', html)
+    html = re.sub(r'(href|src)="([a-z0-9-]+\.html)', r'\1="/\2', html)
+    return html
+
 with open(os.path.join(OUT, "404.html"), "w") as f:
-    f.write(html_404)
+    f.write(absolutize(html_404))
 print("404.html written")
 print("DONE")
